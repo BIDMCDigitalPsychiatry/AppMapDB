@@ -22,8 +22,10 @@ import fs from 'fs';
 import path from 'path';
 import { dynamo, tables, indexes } from '../../src/database/dbConfig';
 import { getAppCountries, withReplacement } from '../../src/database/models/Application';
-import { appDisplayName, appGroupId, appPath, shortAppId, type Language } from '../../src/appUrl';
+import { appDisplayName, appGroupId, appPath, appSlug, shortAppId, type Language } from '../../src/appUrl';
 import { evaluationFields, SITE_NAME, SITE_URL, text } from '../../src/seo/pageText';
+import { appDescription, appTitle, similarApps } from '../../src/seo/appMeta';
+import { KNOWN_RETIRED_SLUGS, PATH_HISTORY_FILE, parsePathHistory, parseSitemapSlugs, retiredRedirects, serializePathHistory, slugShortId } from '../../src/seo/retiredPaths';
 
 const BUILD = path.resolve('build');
 const LANGUAGES: Language[] = ['en', 'fr', 'de'];
@@ -117,6 +119,8 @@ const paragraphs = (s: string) =>
 
 const formatDate = (lang: Language, ms: number) =>
   ms ? new Intl.DateTimeFormat(LOCALE[lang], { dateStyle: 'long', timeZone: 'America/New_York' }).format(new Date(ms)) : '';
+const reviewedMonth = (lang: Language, ms: number) =>
+  ms ? new Intl.DateTimeFormat(LOCALE[lang], { month: 'short', year: 'numeric', timeZone: 'America/New_York' }).format(new Date(ms)) : '';
 const isoDate = (ms: number) => (ms ? new Date(ms).toISOString().slice(0, 10) : '');
 
 const appIcon = (app: any) => app.icon || app.appleStore?.icon || app.androidStore?.icon || '';
@@ -188,7 +192,7 @@ const renderPage = (template: string, head: Head, body = '', data?: any) => {
 
 /* ------------------------------------------------------------------------------------------- pages */
 
-const renderAppBody = (app: any, lang: Language) => {
+const renderAppBody = (app: any, lang: Language, similar: any[] = []) => {
   const name = appDisplayName(app);
   const by = company(app);
   const icon = appIcon(app);
@@ -225,7 +229,12 @@ const renderAppBody = (app: any, lang: Language) => {
     description
       ? `<section><h2>${esc(t(text.storeDescriptionHeading))}</h2><p><em>${esc(t(text.storeDescriptionNote))}</em></p>${paragraphs(truncate(description, 1500))}</section>`
       : '',
-    links.length ? `<section><h2>${esc(t(text.getTheApp))}</h2><ul>${links.join('')}</ul></section>` : ''
+    links.length ? `<section><h2>${esc(t(text.getTheApp))}</h2><ul>${links.join('')}</ul></section>` : '',
+    similar.length
+      ? `<section><h2>${esc(t(text.similarAppsHeading))}</h2><ul>${similar
+          .map(s => `<li><a href="${esc(appPath(s, lang))}">${esc(appDisplayName(s))}</a></li>`)
+          .join('')}</ul></section>`
+      : ''
   ].join('');
 };
 
@@ -321,6 +330,66 @@ const write = (relative: string, content: string) => {
   fs.writeFileSync(file, content);
 };
 
+/* ----------------------------------------------------------- redirects for renamed apps (retiredPaths) */
+
+// Returns the body, null for a 404, and throws for anything else (network error, 5xx).
+const fetchLive = async (file: string): Promise<string | null> => {
+  const res = await fetch(`${SITE_URL}/${file}`, { signal: AbortSignal.timeout(30000), headers: { 'cache-control': 'no-cache' } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`${SITE_URL}/${file}: HTTP ${res.status}`);
+  return res.text();
+};
+
+const renderRedirect = (lang: Language, target: string, name: string) => {
+  const url = `${SITE_URL}${target}`;
+  const link = `<a href="${esc(target)}">${esc(name)}</a>`;
+  return [
+    '<!doctype html>',
+    `<html lang="${lang}">`,
+    '<head>',
+    '<meta charset="utf-8" />',
+    `<title>${esc(tr(lang, text.appTitle, { name }))}</title>`,
+    `<link rel="canonical" href="${esc(url)}" />`,
+    `<meta http-equiv="refresh" content="0; url=${esc(target)}" />`,
+    `<script>location.replace(${jsonForScript(target)} + location.search + location.hash)</script>`,
+    '</head>',
+    `<body><p>${esc(tr(lang, text.movedTo, { link: "{{link}}" })).replace("{{link}}", link)}</p></body>`,
+    '</html>',
+    ''
+  ].join('\n');
+};
+
+/*
+ * Writes a redirect page at every address an app used before it was renamed, and publishes the updated
+ * address history for the next build. Losing the history would drop the old redirects for good, so in
+ * CI a failed download fails the build (a 404 is fine: it just means the file isn't published yet).
+ */
+const writeRetiredRedirects = async (apps: any[]) => {
+  let published: string[];
+  try {
+    const [history, sitemap] = await Promise.all([fetchLive(PATH_HISTORY_FILE), fetchLive('sitemap.xml')]);
+    published = [...parsePathHistory(history), ...parseSitemapSlugs(sitemap)];
+  } catch (err) {
+    if (strict) throw new Error(`could not download the published address history: ${(err as Error).message}`);
+    console.warn(`[seo] Skipping redirects for renamed apps: ${(err as Error).message}`);
+    return;
+  }
+  published.push(...KNOWN_RETIRED_SLUGS);
+
+  const current = new Map(apps.map(a => [shortAppId(a), appSlug(a)]));
+  const byId = new Map(apps.map(a => [shortAppId(a), a]));
+  const redirects = retiredRedirects(published, current);
+  for (const { from, to } of redirects) {
+    const app = byId.get(slugShortId(to));
+    for (const lang of LANGUAGES) {
+      const prefix = lang === 'en' ? '' : `${lang}/`;
+      write(`${prefix}apps/${from}.html`, renderRedirect(lang, appPath(app, lang), appDisplayName(app)));
+    }
+  }
+  write(PATH_HISTORY_FILE, serializePathHistory([...published, ...current.values()]));
+  console.log(`[seo] ${redirects.length} renamed-app redirects (${redirects.length * LANGUAGES.length} pages); ${PATH_HISTORY_FILE} updated`);
+};
+
 export async function generate() {
   const started = Date.now();
   const templatePath = path.join(BUILD, 'index.html');
@@ -363,6 +432,11 @@ export async function generate() {
     if (lang === 'en') {
       write('index.html', html);
       write('Apps.html', html);
+      // /Home is the same library (the logo and the "Find an App" footer link go there); without a file it
+      // answered 404. Its canonical points to /. Lower-case /home too: GitHub Pages is case-sensitive (on a
+      // case-insensitive local disk the two writes are the same file, which is harmless).
+      write('Home.html', html);
+      write('home.html', html);
     } else {
       write(`${lang}/Apps.html`, html);
     }
@@ -373,19 +447,20 @@ export async function generate() {
   for (const app of apps) {
     const alternates = Object.fromEntries(LANGUAGES.map(l => [l, appPath(app, l)])) as Record<Language, string>;
     const record = publicRecord(app);
+    const similar = similarApps(app, apps);
     for (const lang of LANGUAGES) {
-      const name = appDisplayName(app);
-      const description = tr(lang, text.appDescription, { name });
+      const t = (k: string, v?: any) => tr(lang, k, v);
+      const description = appDescription(app, t, reviewedMonth(lang, app.updated));
       const head: Head = {
         lang,
-        title: tr(lang, text.appTitle, { name }),
+        title: appTitle(app, t),
         description,
         canonical: alternates[lang],
         alternates,
         image: appIcon(app) || undefined,
         jsonLd: [appJsonLd(app, lang, description)]
       };
-      write(`${alternates[lang].slice(1)}.html`, renderPage(template, head, renderAppBody(app, lang), record));
+      write(`${alternates[lang].slice(1)}.html`, renderPage(template, head, renderAppBody(app, lang, similar), record));
       sitemap.push(sitemapEntry(alternates[lang], isoDate(app.updated), alternates));
     }
   }
@@ -401,6 +476,8 @@ export async function generate() {
     write(`${s.file}.html`, renderPage(template, { lang: 'en', title: s.title, description: s.description, canonical: `/${s.file}` }));
     sitemap.push(sitemapEntry(`/${s.file}`, ''));
   }
+
+  await writeRetiredRedirects(apps);
 
   write(
     'sitemap.xml',

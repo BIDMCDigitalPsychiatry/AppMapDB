@@ -44,6 +44,11 @@
       "src/components/pages/SubmitApp/SubmitApp.tsx"
     ]
   },
+  "{{count}} selected": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "{{count}} Stars": {
     "files": [
       "src/components/application/GenericTable/Applications/RatingReadOnly.js"
@@ -52,6 +57,11 @@
   "{{current}} of {{total}}": {
     "files": [
       "src/components/pages/ExploreQuestions.tsx"
+    ]
+  },
+  "{{heading}}: {{value}}.": {
+    "files": [
+      "src/seo/pageText.ts"
     ]
   },
   "{{installs}} Installs": {
@@ -67,6 +77,11 @@
   "{{name}} icon": {
     "files": [
       "src/components/application/GenericTable/ApplicationsGrid/ApplicationsGridItem.tsx"
+    ]
+  },
+  "{{name}}: {{facts}} – MIND evaluation": {
+    "files": [
+      "src/seo/pageText.ts"
     ]
   },
   "{{readTime}} read": {
@@ -155,6 +170,11 @@
       "src/components/pages/SubmitApp/content.ts"
     ]
   },
+  "A few quick questions": {
+    "files": [
+      "src/study/StudyPanel.tsx"
+    ]
+  },
   "A rating was created from this suggestion. It is in {{place}} until an admin approves it.": {
     "files": [
       "src/components/pages/Admin/AppSubmissions.tsx"
@@ -235,6 +255,21 @@
   "Accessibility: Is the app accessible for a user?": {
     "files": [
       "src/components/pages/FrameWorkQuestions/FrameworkQuestions.tsx"
+    ]
+  },
+  "Account": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Account (grouped)": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Account contains": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "account of current user": {
@@ -370,6 +405,16 @@
       "src/components/pages/Survey/Survey.tsx"
     ]
   },
+  "AI search assistant": {
+    "files": [
+      "src/study/workflows.ts"
+    ]
+  },
+  "AI search assistant only": {
+    "files": [
+      "src/study/workflows.ts"
+    ]
+  },
   "AI support": {
     "files": [
       "src/components/pages/SubmitApp/content.ts",
@@ -403,6 +448,11 @@
       "src/components/pages/SearchHeader.tsx",
       "src/components/pages/SearchHeaderRedux.tsx",
       "src/components/pages/SearchHeaderReduxPending.tsx"
+    ]
+  },
+  "All tasks": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "American Indian or Alaskan Native": {
@@ -441,6 +491,17 @@
       "src/components/layout/Footer.tsx"
     ]
   },
+  "Analytics User": {
+    "files": [
+      "src/components/application/GenericTable/Users/columns.tsx",
+      "src/components/pages/Admin/UsersAdmin.tsx"
+    ]
+  },
+  "Analytics Users are MIND study participants. They see a Start / Stop panel for timed trials, and what they do during a trial is recorded for Admin > Study Analytics. Untick to switch the study tools off.": {
+    "files": [
+      "src/components/application/GenericTable/Users/columns.tsx"
+    ]
+  },
   "Annual household income?": {
     "files": [
       "src/components/pages/Survey/Survey.tsx"
@@ -469,6 +530,11 @@
   "Answer Yes only if your privacy policy or listing states it.": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
+    ]
+  },
+  "Answers after Stop": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Any": {
@@ -521,6 +587,11 @@
   "App": {
     "files": [
       "src/components/pages/Admin/AppSubmissions.tsx"
+    ]
+  },
+  "App chosen": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "App Declares Data Use and Purpose": {
@@ -703,6 +774,11 @@
       "src/components/pages/FrameWorkQuestions/FrameworkQuestions.tsx"
     ]
   },
+  "Apps opened": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Apps suggested through the public “Suggest an App” form. Visible to Submission Reviewers and Super Admins.": {
     "files": [
       "src/components/pages/Admin/AppSubmissions.tsx"
@@ -790,6 +866,31 @@
   "Assessments/Screenings": {
     "files": [
       "src/database/models/Application.tsx"
+    ]
+  },
+  "Assistant": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Assistant transcript": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Assistant transcripts CSV": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Assistant turns": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Assistant wait": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Asynchronous Response": {
@@ -884,6 +985,11 @@
       "src/components/pages/SubmitApp/SubmitApp.tsx"
     ]
   },
+  "Back to the task": {
+    "files": [
+      "src/study/StudyPanel.tsx"
+    ]
+  },
   "Back to Users & Roles": {
     "files": [
       "src/components/pages/Admin/UsersAdmin.tsx"
@@ -944,6 +1050,11 @@
       "src/components/pages/SubmitApp/content.ts"
     ]
   },
+  "Brazil": {
+    "files": [
+      "src/database/models/Application.tsx"
+    ]
+  },
   "browse": {
     "files": [
       "src/components/application/FilesDropzone.tsx"
@@ -973,6 +1084,11 @@
     "files": [
       "src/components/application/GenericTable/Applications/AppSummary.tsx",
       "src/components/application/GenericTable/Users/columns.tsx"
+    ]
+  },
+  "By task": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "By:": {
@@ -1021,6 +1137,11 @@
       "src/database/models/Application.tsx"
     ]
   },
+  "Can someone in Brazil download and use the app?": {
+    "files": [
+      "src/database/models/Application.tsx"
+    ]
+  },
   "Can someone in Canada download and use the app?": {
     "files": [
       "src/database/models/Application.tsx"
@@ -1037,6 +1158,11 @@
     ]
   },
   "Can someone in the United Kingdom download and use the app?": {
+    "files": [
+      "src/database/models/Application.tsx"
+    ]
+  },
+  "Can someone in Turkey download and use the app?": {
     "files": [
       "src/database/models/Application.tsx"
     ]
@@ -1125,16 +1251,28 @@
       "src/components/application/GenericDialog/GenericStepperDialog.tsx",
       "src/components/application/GenericPopover/GenericPopover.tsx",
       "src/components/application/GenericTable/Users/columns.tsx",
+      "src/components/pages/Admin/StudyAnalytics.tsx",
       "src/components/pages/Admin/UsersAdmin.tsx",
       "src/components/pages/Community/Create.tsx",
       "src/components/pages/Community/Edit.tsx",
       "src/components/pages/Team/TeamMemberCreate.tsx",
-      "src/components/pages/Team/TeamMemberEdit.tsx"
+      "src/components/pages/Team/TeamMemberEdit.tsx",
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Cancel Resize": {
     "files": [
       "src/components/application/DialogField/ImageBase64.tsx"
+    ]
+  },
+  "Cancel this trial?": {
+    "files": [
+      "src/study/StudyPanel.tsx"
+    ]
+  },
+  "Cancel trial": {
+    "files": [
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Cannot deactivate the last active admin": {
@@ -1243,9 +1381,24 @@
       "src/components/pages/SubmitApp/steps.tsx"
     ]
   },
+  "checks": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Checks": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Choose \"Not sure\" if you don’t know — our reviewers will check it.": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
+    ]
+  },
+  "Choose a task": {
+    "files": [
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Choose No if it is designed mainly for clinicians (e.g. a diagnosis guide).": {
@@ -1276,6 +1429,21 @@
   "Clear all filters": {
     "files": [
       "src/components/pages/PublicApplicationsTable.tsx"
+    ]
+  },
+  "Clear selection": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "clears": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Click a run to see its timeline and add notes.": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Click Here to Take Follow Up Survey": {
@@ -1402,6 +1570,7 @@
       "src/components/application/GenericPopover/Filter/index.tsx",
       "src/components/application/GenericPopover/GenericPopover.tsx",
       "src/components/pages/Admin/AppSubmissions.tsx",
+      "src/components/pages/Admin/StudyAnalytics.tsx",
       "src/components/pages/Tour/TourStep.tsx"
     ]
   },
@@ -1424,6 +1593,11 @@
   "Coach/Therapist Connection": {
     "files": [
       "src/database/models/Application.tsx"
+    ]
+  },
+  "Codebook": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Cognitive Behavioral Therapy": {
@@ -1490,6 +1664,11 @@
   "Company": {
     "files": [
       "src/components/application/GenericDialog/RateNewApp/steps.tsx"
+    ]
+  },
+  "Completed": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Condition target?": {
@@ -1622,6 +1801,11 @@
       "src/components/application/GenericDialog/RegisterPro/ProVersion.js"
     ]
   },
+  "Cost: {{list}}.": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
   "Costs less than $10 to download": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
@@ -1635,6 +1819,11 @@
   "Could not load registered users: {{error}}": {
     "files": [
       "src/components/pages/Admin/UsersAdmin.tsx"
+    ]
+  },
+  "Could not load study analytics: {{error}}": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Could the app cause harm?": {
@@ -1874,7 +2063,13 @@
       "src/components/application/GenericDialog/GenericStepperDialog.tsx",
       "src/components/application/GenericPopover/GenericPopover.tsx",
       "src/components/application/GenericTable/Surveys/columns.tsx",
-      "src/components/application/GenericTable/Users/columns.tsx"
+      "src/components/application/GenericTable/Users/columns.tsx",
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Delete {{count}} runs?": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Delete Filter": {
@@ -1882,6 +2077,11 @@
       "src/components/application/GenericContent/Filter/index.tsx",
       "src/components/application/GenericContent/FilterButtons/index.tsx",
       "src/components/application/GenericDialog/DeleteFilter/index.tsx"
+    ]
+  },
+  "Delete selected": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Delete Survey": {
@@ -1897,6 +2097,11 @@
   "Delete user?": {
     "files": [
       "src/components/application/GenericTable/Users/columns.tsx"
+    ]
+  },
+  "Deleting… {{count}}": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Demographics:": {
@@ -1994,6 +2199,11 @@
   "Did outside factors impact your app decision (e.g. star ratings, reviews)?": {
     "files": [
       "src/components/pages/Survey/Survey.tsx"
+    ]
+  },
+  "Did you find an app that fits the task?": {
+    "files": [
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Digital Working Alliance Inventory:": {
@@ -2502,6 +2712,21 @@
       "src/components/application/DialogField/WholeNumberUpDown.tsx"
     ]
   },
+  "Download codebook CSV": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Downloading events…": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Downloading events… {{count}}": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Draft": {
     "files": [
       "src/components/application/GenericTable/MyApplicationsPending/columns.tsx"
@@ -2660,6 +2885,16 @@
   "Each app's entry in the database is informed by 105 objective questions based on the American Psychiatric Association's App Evaluation Model, which introduces Accessibility, Privacy & Security, Clinical Foundation, Engagement Style, and Interoperability as major categories to consider.": {
     "files": [
       "src/components/pages/FrameWorkQuestions/FrameworkQuestions.tsx"
+    ]
+  },
+  "Ease": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Ease (1–7)": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Eating Disorders": {
@@ -3016,6 +3251,11 @@
       "src/components/application/GenericDialog/EditEvent/index.tsx"
     ]
   },
+  "Events CSV": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Every account registered on the site (including self-registered app raters), with their rating activity.": {
     "files": [
       "src/components/pages/Admin/UsersAdmin.tsx"
@@ -3192,6 +3432,21 @@
       "src/components/application/GenericDialog/LoadFilter/index.tsx"
     ]
   },
+  "Filter checks": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "filter function": {
+    "files": [
+      "src/study/workflows.ts"
+    ]
+  },
+  "Filter function only": {
+    "files": [
+      "src/study/workflows.ts"
+    ]
+  },
   "Filter Name": {
     "files": [
       "src/components/application/GenericDialog/SaveFilter/index.tsx"
@@ -3202,9 +3457,20 @@
       "src/components/application/GenericDialog/DialogButton.tsx"
     ]
   },
+  "filters": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Filters": {
     "files": [
-      "src/components/layout/LeftDrawer/LeftDrawerContent.tsx"
+      "src/components/layout/LeftDrawer/LeftDrawerContent.tsx",
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "final tags": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Find an App": {
@@ -3254,6 +3520,11 @@
       "src/components/application/GenericTable/Surveys/columns.tsx"
     ]
   },
+  "For apps that support many conditions or general mental health. Selected automatically when 4 or more conditions are ticked.": {
+    "files": [
+      "src/components/pages/SubmitApp/content.ts"
+    ]
+  },
   "For each platform, enter associated link or remove if unsupported. Click next to continue.": {
     "files": [
       "src/components/application/GenericDialog/RateNewApp/steps.tsx"
@@ -3277,7 +3548,18 @@
   },
   "Found": {
     "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx",
       "src/components/pages/SubmitApp/steps.tsx"
+    ]
+  },
+  "Found an app": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Found it": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Found on {{store}}": {
@@ -3317,6 +3599,11 @@
     "files": [
       "src/components/application/GenericTable/ApplicationsGrid/ExpandableDescriptionWithLanguages.tsx",
       "src/database/models/Application.tsx"
+    ]
+  },
+  "From": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "From the app store": {
@@ -3593,6 +3880,11 @@
       "src/components/pages/Team/TeamList.tsx"
     ]
   },
+  "Hide test_subject": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "High school graduate/GED": {
     "files": [
       "src/components/pages/Survey/Survey.tsx"
@@ -3601,6 +3893,16 @@
   "Hispanic or Latino/a": {
     "files": [
       "src/components/pages/Survey/Survey.tsx"
+    ]
+  },
+  "hovers": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Hovers": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "How apps are evaluated": {
@@ -4162,6 +4464,12 @@
       "src/components/pages/FrameWorkQuestions/FrameworkQuestions.tsx"
     ]
   },
+  "Is the app available in Brazil?": {
+    "files": [
+      "src/components/pages/SubmitApp/content.ts",
+      "src/database/models/Application.tsx"
+    ]
+  },
   "Is the app available in Canada?": {
     "files": [
       "src/components/pages/SubmitApp/content.ts",
@@ -4181,6 +4489,12 @@
     ]
   },
   "Is the app available in the UK?": {
+    "files": [
+      "src/components/pages/SubmitApp/content.ts",
+      "src/database/models/Application.tsx"
+    ]
+  },
+  "Is the app available in Turkey?": {
     "files": [
       "src/components/pages/SubmitApp/content.ts",
       "src/database/models/Application.tsx"
@@ -4279,6 +4593,11 @@
       "src/database/models/Application.tsx"
     ]
   },
+  "Is this app part of the MIND-PATH Study?": {
+    "files": [
+      "src/database/models/Application.tsx"
+    ]
+  },
   "Is user data stored on a server (including the cloud)?": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
@@ -4339,6 +4658,11 @@
       "src/components/pages/SubmitApp/content.ts",
       "src/components/pwa/questions.tsx",
       "src/database/models/Application.tsx"
+    ]
+  },
+  "Keep going": {
+    "files": [
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Keep up to date with the latest news and community resources.": {
@@ -4434,6 +4758,11 @@
   "Less info": {
     "files": [
       "src/components/pages/SubmitApp/fields.tsx"
+    ]
+  },
+  "library": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Link": {
@@ -4533,6 +4862,11 @@
       "src/components/layout/ApplicationBar.tsx"
     ]
   },
+  "Longest first": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "M-HEALTH INDEX &": {
     "files": [
       "src/components/layout/Logo.tsx"
@@ -4576,6 +4910,46 @@
   "marked {{status}}": {
     "files": [
       "src/components/pages/Admin/AppSubmissions.tsx"
+    ]
+  },
+  "Mean chatbot loading time per message.": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Mean Single Ease Question score: 1 = very difficult, 7 = very easy.": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Mean time": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Mean time spent scrolling the app library.": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Mean time spent scrolling the filter menu.": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Median time": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Median time (completed)": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Median time from Start to the first app page opened.": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Medication tracking": {
@@ -4624,6 +4998,11 @@
       "src/components/pages/SearchAssistant/SearchAssistant.tsx"
     ]
   },
+  "Messages are sent to Claude (Anthropic). During this study session, the conversation is saved for the research team.": {
+    "files": [
+      "src/components/pages/SearchAssistant/SearchAssistant.tsx"
+    ]
+  },
   "Messages, reminders or alerts sent to the phone.": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
@@ -4645,9 +5024,24 @@
       "src/seo/pageText.ts"
     ]
   },
+  "MIND evaluation of {{name}}, last reviewed {{date}}.": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
+  "MIND evaluation of {{name}}.": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
   "MIND uses analytics cookies to understand how the site is used so we can improve it. They are only set if you accept.": {
     "files": [
       "src/components/layout/AnalyticsConsentBanner.tsx"
+    ]
+  },
+  "MIND-PATH Study": {
+    "files": [
+      "src/database/models/Application.tsx"
     ]
   },
   "MIND, the M-Health Index and Navigation Database, is a free library of mental health apps evaluated by trained raters. Each app is assessed on cost, privacy, supporting evidence, features and the conditions it supports, using 105 objective questions based on the American Psychiatric Association’s App Evaluation Model.": {
@@ -4679,6 +5073,11 @@
   "Mindfulness must be explicitly named in the listing or the app.": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
+    ]
+  },
+  "Minimize": {
+    "files": [
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Moderately true": {
@@ -4826,6 +5225,11 @@
       "src/utils/useSortOptions.tsx"
     ]
   },
+  "Newest first": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "News": {
     "files": [
       "src/components/pages/Community/CommunitySelector.tsx",
@@ -4863,7 +5267,8 @@
       "src/components/pages/SubmitApp/steps.tsx",
       "src/components/pages/Survey/Survey.tsx",
       "src/components/pages/ViewAppHeader.tsx",
-      "src/seo/pageText.ts"
+      "src/seo/pageText.ts",
+      "src/study/workflows.ts"
     ]
   },
   "No {{name}}": {
@@ -4904,6 +5309,11 @@
   "No thanks": {
     "files": [
       "src/components/pages/ViewApp.tsx"
+    ]
+  },
+  "No trials yet": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "No up-front cost AND no in-app purchases or subscriptions of any kind.": {
@@ -4987,6 +5397,16 @@
       "src/components/application/GenericDialog/InteractiveSearch/InteractiveSearchCard.tsx"
     ]
   },
+  "Notes": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Notes about this run (only the study team sees these)": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Nothing has to be paid to download it, even if there are purchases later.": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
@@ -5039,6 +5459,11 @@
       "src/utils/useSortOptions.tsx"
     ]
   },
+  "Oldest first": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "On the following pages, you will be guided through each of the 105 questions. You will be able to save your progress as a draft.": {
     "files": [
       "src/components/pages/RateNewApp/RateNewAppHeader.tsx"
@@ -5077,6 +5502,11 @@
   "Only Super Admins can see this Users page and assign roles. They can add, edit, deactivate, and permanently delete users — regular admins cannot.": {
     "files": [
       "src/components/application/GenericTable/Users/columns.tsx"
+    ]
+  },
+  "Only the 8 mindfulness apps selected for the MIND-PATH research study. Answer No for all other apps.": {
+    "files": [
+      "src/database/models/Application.tsx"
     ]
   },
   "Open": {
@@ -5236,9 +5666,19 @@
       "src/components/pages/SubmitApp/steps.tsx"
     ]
   },
+  "Participants": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Participate in Research:": {
     "files": [
       "src/components/pages/Survey/Survey.tsx"
+    ]
+  },
+  "Partly": {
+    "files": [
+      "src/study/workflows.ts"
     ]
   },
   "Passive Data": {
@@ -5443,6 +5883,11 @@
       "src/database/models/Application.tsx"
     ]
   },
+  "Pick the task the study team asked you to do. The trial starts when you press Start.": {
+    "files": [
+      "src/study/StudyPanel.tsx"
+    ]
+  },
   "Picture gallery or hope board": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
@@ -5467,6 +5912,11 @@
       "src/components/pages/SearchHeaderRedux.tsx",
       "src/components/pages/SearchHeaderReduxPending.tsx",
       "src/components/pages/Tour/TourStep.tsx",
+      "src/seo/pageText.ts"
+    ]
+  },
+  "Platforms: {{list}}.": {
+    "files": [
       "src/seo/pageText.ts"
     ]
   },
@@ -5599,6 +6049,11 @@
     "files": [
       "src/components/application/GenericDialog/InstallPrompt/InstallStepper.tsx",
       "src/components/application/GenericDialog/IntroInstallPrompt/IntroInstallStepper.tsx"
+    ]
+  },
+  "Press Start when you are ready to begin a task, and press Stop when you are done.": {
+    "files": [
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Press the share symbol at the bottom or top of your screen.": {
@@ -5951,7 +6406,8 @@
   },
   "Refresh": {
     "files": [
-      "src/components/pages/Admin/AppSubmissions.tsx"
+      "src/components/pages/Admin/AppSubmissions.tsx",
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Registered": {
@@ -6069,6 +6525,11 @@
       "src/components/pages/RateNewApp/RateNewAppHeader.tsx"
     ]
   },
+  "resets": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Resize Image": {
     "files": [
       "src/components/application/DialogField/ImageBase64.tsx"
@@ -6151,6 +6612,21 @@
       "src/components/application/DialogField/YesNoGroup.tsx"
     ]
   },
+  "Runs": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Runs appear here as soon as a participant presses Start.": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Runs CSV": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Save": {
     "files": [
       "src/components/application/GenericDialog/Comment/index.tsx",
@@ -6170,9 +6646,25 @@
       "src/components/application/GenericDialog/SaveFilter/index.tsx"
     ]
   },
+  "Save notes": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Saved": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Saves our reviewers time.": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
+    ]
+  },
+  "Saving…": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx",
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Schizophrenia": {
@@ -6183,6 +6675,21 @@
   "Screenshots": {
     "files": [
       "src/components/application/GenericDialog/ScreenshotsDialog/index.tsx"
+    ]
+  },
+  "Scroll: filters": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Scroll: library": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Scrolling": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Search": {
@@ -6267,6 +6774,16 @@
       "src/components/application/GenericDialog/LoadFilter/index.tsx"
     ]
   },
+  "Select all runs": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Select all runs from": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Select all that apply.": {
     "files": [
       "src/components/pages/SubmitApp/steps.tsx"
@@ -6316,6 +6833,11 @@
   "Select one or more options. Click done to continue:": {
     "files": [
       "src/components/pwa/MultiAnswerButtons.tsx"
+    ]
+  },
+  "Select run": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Select the \"Add to Home Screen\" option.": {
@@ -6389,10 +6911,30 @@
       "src/components/pages/Survey/Survey.tsx"
     ]
   },
+  "Share answering \"Yes\" to \"Did you find an app that fits the task?\"": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Share of finished runs that were completed (not cancelled or abandoned).": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Short description": {
     "files": [
       "src/components/pages/Community/CreateForm.tsx",
       "src/components/pages/Team/TeamMemberCreateForm.tsx"
+    ]
+  },
+  "Shortest first": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Show": {
+    "files": [
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Show {{count}} More": {
@@ -6424,9 +6966,19 @@
       "src/components/application/GenericTable/ApplicationsGrid/ExpandableDescription.tsx"
     ]
   },
+  "Show scrolling": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Show Sort Keys": {
     "files": [
       "src/components/pages/Team/TeamList.tsx"
+    ]
+  },
+  "Show the {{count}} study accounts (Analytics User role only)": {
+    "files": [
+      "src/components/pages/Admin/UsersAdmin.tsx"
     ]
   },
   "Sign in required": {
@@ -6479,6 +7031,11 @@
   "Sign Up Survey": {
     "files": [
       "src/components/application/GenericDialog/SignUpSurvey/index.js"
+    ]
+  },
+  "Similar apps": {
+    "files": [
+      "src/seo/pageText.ts"
     ]
   },
   "Single Event": {
@@ -6542,6 +7099,11 @@
       "src/components/pages/Survey/Survey.tsx"
     ]
   },
+  "Someone in Brazil can download and use it.": {
+    "files": [
+      "src/components/pages/SubmitApp/content.ts"
+    ]
+  },
   "Someone in Canada can download and use it.": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
@@ -6558,6 +7120,11 @@
     ]
   },
   "Someone in the United Kingdom can download and use it.": {
+    "files": [
+      "src/components/pages/SubmitApp/content.ts"
+    ]
+  },
+  "Someone in Turkey can download and use it.": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
     ]
@@ -6585,6 +7152,11 @@
   "Something went wrong — please try again.": {
     "files": [
       "src/components/pages/SearchAssistant/SearchAssistant.tsx"
+    ]
+  },
+  "Sort by": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Sort Key": {
@@ -6617,12 +7189,18 @@
   "Start": {
     "files": [
       "src/components/application/GenericDialog/EditEvent/index.tsx",
-      "src/components/application/GenericDialog/Event/index.tsx"
+      "src/components/application/GenericDialog/Event/index.tsx",
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Start a new chat": {
     "files": [
       "src/components/pages/SearchAssistant/SearchAssistant.tsx"
+    ]
+  },
+  "Start a trial": {
+    "files": [
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Start App Rating": {
@@ -6640,10 +7218,21 @@
       "src/components/pwa/Landing.tsx"
     ]
   },
+  "Started": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Status": {
     "files": [
       "src/components/application/GenericTable/MyApplicationsPending/columns.tsx",
-      "src/components/pages/Admin/AppSubmissions.tsx"
+      "src/components/pages/Admin/AppSubmissions.tsx",
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Status (grouped)": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Step {{step}} of {{total}}": {
@@ -6671,6 +7260,11 @@
       "src/components/application/GenericDialog/StockImageSelector/index.tsx"
     ]
   },
+  "Stop": {
+    "files": [
+      "src/study/StudyPanel.tsx"
+    ]
+  },
   "Stress & Anxiety": {
     "files": [
       "src/database/models/Application.tsx"
@@ -6696,9 +7290,20 @@
       "src/components/pages/SubmitApp/content.ts"
     ]
   },
+  "Study Analytics": {
+    "files": [
+      "src/components/pages/Admin/AdminLayoutSelector.tsx",
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Study links": {
     "files": [
       "src/components/pages/SubmitApp/steps.tsx"
+    ]
+  },
+  "Study session": {
+    "files": [
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Submission Reviewer": {
@@ -6716,7 +7321,8 @@
     "files": [
       "src/components/application/GenericDialog/SignUpSurvey/index.js",
       "src/components/application/GenericPopover/GenericPopover.tsx",
-      "src/components/pages/Survey/Survey.tsx"
+      "src/components/pages/Survey/Survey.tsx",
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Submit New App Rating": {
@@ -6822,6 +7428,11 @@
       "src/components/pages/Admin/AppSubmissions.tsx"
     ]
   },
+  "Suggestions": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Summary of Data": {
     "files": [
       "src/database/models/Application.tsx"
@@ -6857,6 +7468,11 @@
       "src/components/application/GenericPopover/Filter/index.tsx",
       "src/components/application/GenericTable/Applications/columns.tsx",
       "src/components/pages/PublicApplicationsTable.tsx",
+      "src/seo/pageText.ts"
+    ]
+  },
+  "Supported conditions: {{list}}.": {
+    "files": [
       "src/seo/pageText.ts"
     ]
   },
@@ -6953,6 +7569,16 @@
       "src/components/pages/ViewApp.tsx"
     ]
   },
+  "Task": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Task (grouped)": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Team": {
     "files": [
       "src/components/pages/Community/CommunitySelector.tsx"
@@ -6997,6 +7623,11 @@
     "files": [
       "src/components/application/GenericContent/Filter/index.tsx",
       "src/components/application/GenericPopover/Filter/index.tsx"
+    ]
+  },
+  "Thank you — your answers were saved.": {
+    "files": [
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Thank you for participating in our previous survey!": {
@@ -7170,6 +7801,11 @@
       "src/components/pages/Admin/AppSubmissions.tsx"
     ]
   },
+  "The trial will be marked as cancelled and you will not be asked any questions.": {
+    "files": [
+      "src/study/StudyPanel.tsx"
+    ]
+  },
   "The United States Food and Drug Administration (FDA) has taken a \"hands-off\" approach towards regulating apps. This lack of oversight means that not all available apps are safe and effective, and some may even pose significant dangers to users.": {
     "files": [
       "src/components/pages/FrameWorkQuestions/FrameworkQuestions.tsx"
@@ -7305,6 +7941,16 @@
       "src/components/pages/SearchAssistant/ConsentNotice.tsx"
     ]
   },
+  "This page has moved to {{link}}.": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
+  "This permanently deletes the selected runs with all their recorded actions, assistant transcripts and notes. It cannot be undone.": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "This review represents the view of the app rater and is not an endorsement by MIND.": {
     "files": [
       "src/components/pages/ViewAppRating.tsx",
@@ -7319,6 +7965,21 @@
   "This website is designed to make finding the right mental health app simple and easy!": {
     "files": [
       "src/components/application/GenericDialog/IntroVideo/index.js"
+    ]
+  },
+  "Time": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Timed trials by MIND study participants (accounts with the Analytics User role). Times are from Start to Stop.": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Timeline": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "Timespan must be 12 months or less": {
@@ -7357,6 +8018,16 @@
       "src/components/application/GenericDialog/Event/index.tsx",
       "src/components/pages/RateAnApp.tsx",
       "src/components/pages/Team/TeamMemberCreateForm.tsx"
+    ]
+  },
+  "To": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "To first app": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "To test: force-quit the app, turn on airplane mode, then reopen it.": {
@@ -7436,6 +8107,11 @@
       "src/seo/pageText.ts"
     ]
   },
+  "Trial in Progress…": {
+    "files": [
+      "src/study/StudyPanel.tsx"
+    ]
+  },
   "Try MIND Mobile App!": {
     "files": [
       "src/components/application/GenericDialog/IntroInstallPrompt/index.js"
@@ -7446,14 +8122,44 @@
       "src/components/pages/PublicApplicationsTable.tsx"
     ]
   },
+  "Turkey": {
+    "files": [
+      "src/database/models/Application.tsx"
+    ]
+  },
+  "turns": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Turns": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Type of device?": {
     "files": [
       "src/components/pwa/questions.tsx"
     ]
   },
+  "typing": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "UK": {
     "files": [
       "src/database/models/Application.tsx"
+    ]
+  },
+  "unchecks": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
+  "Unchecks": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "unconfirmed": {
@@ -7546,6 +8252,16 @@
   "Use additional filters to refine your search results. When viewing on mobile, this can be opened by clicking the icon in the top left corner of the application bar.": {
     "files": [
       "src/components/pages/Tour/TourStep.tsx"
+    ]
+  },
+  "Use the AI search assistant to identify the most appropriate app for your assigned scenario.": {
+    "files": [
+      "src/study/workflows.ts"
+    ]
+  },
+  "Use the filter function to identify the most appropriate app for your assigned scenario.": {
+    "files": [
+      "src/study/workflows.ts"
     ]
   },
   "Use the free Flesch-Kincaid test: paste your privacy policy into the text box and enter the “grade level” it reports.": {
@@ -7834,6 +8550,11 @@
       "src/components/pages/ViewAppHeader.tsx"
     ]
   },
+  "waiting": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
+    ]
+  },
   "Was the app approved by Kids Help Phone?": {
     "files": [
       "src/database/models/Application.tsx"
@@ -7852,6 +8573,11 @@
   "We count how many messages people send, nothing more.": {
     "files": [
       "src/components/pages/SearchAssistant/ConsentNotice.tsx"
+    ]
+  },
+  "We currently do not publish apps that are only available on the web. If the app is also in the App Store or on Google Play, please include those links.": {
+    "files": [
+      "src/components/pages/SubmitApp/steps.tsx"
     ]
   },
   "We don't save your conversations.": {
@@ -7940,6 +8666,11 @@
   "What are the app's inputs and outputs?": {
     "files": [
       "src/components/pages/FrameWorkQuestions/FrameworkQuestions.tsx"
+    ]
+  },
+  "What each figure and CSV column means and how it is measured.": {
+    "files": [
+      "src/components/pages/Admin/StudyAnalytics.tsx"
     ]
   },
   "What features does the app have?": {
@@ -8035,6 +8766,11 @@
   "Which accessibility features does the app have?": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
+    ]
+  },
+  "Which app did you choose?": {
+    "files": [
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Which conditions does the app support?": {
@@ -8135,7 +8871,8 @@
       "src/components/pages/SubmitApp/steps.tsx",
       "src/components/pages/Survey/Survey.tsx",
       "src/components/pages/ViewAppHeader.tsx",
-      "src/seo/pageText.ts"
+      "src/seo/pageText.ts",
+      "src/study/workflows.ts"
     ]
   },
   "Yes, can pay in app payments": {
@@ -8206,6 +8943,11 @@
   "Your answers are saved in this browser": {
     "files": [
       "src/components/pages/SubmitApp/SubmitApp.tsx"
+    ]
+  },
+  "Your answers could not be saved. Check your connection and press Submit again.": {
+    "files": [
+      "src/study/StudyPanel.tsx"
     ]
   },
   "Your company, university or organization. If you’re an independent developer, put your own name.": {

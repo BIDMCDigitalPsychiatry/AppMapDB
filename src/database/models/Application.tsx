@@ -324,7 +324,7 @@ export const Outputs: Output[] = [
   tx('Link to Formal Care/Coaching')
 ];
 
-export type TreatmentApproach = 'ACT' | 'CBT' | 'DBT' | 'iCBT or Sleep Therapy' | 'Mindfulness' | 'Physical Health Exercises';
+export type TreatmentApproach = 'ACT' | 'CBT' | 'DBT' | 'iCBT or Sleep Therapy' | 'Mindfulness' | 'Physical Health Exercises' | 'MIND-PATH Study';
 
 export const TreatmentApproachQuestions = [
   { value: tx('ACT'), label: tx('Does app have ACT?'), tooltip: tx('Does the app provide Acceptance and Commitment Therapy?') },
@@ -340,8 +340,18 @@ export const TreatmentApproachQuestions = [
     value: tx('Physical Health Exercises'),
     label: tx('Does app have physical health exercises?'),
     tooltip: tx('Something like a 7 minute workout that actually gives a workout.  This is a recommendation of exercises, NOT exercise tracking.')
+  },
+  {
+    // A research-study tag, not a therapy style. Only the 8 mindfulness apps in the MIND-PATH study get Yes
+    // (tagged by scripts/db-migration/06_tag_mind_path.js). Not asked on the public Suggest an App form.
+    value: tx('MIND-PATH Study'),
+    label: tx('Is this app part of the MIND-PATH Study?'),
+    tooltip: tx('Only the 8 mindfulness apps selected for the MIND-PATH research study. Answer No for all other apps.')
   }
 ];
+
+// Treatment-approach values only MINDapps staff can know, so the public Suggest an App form doesn't ask them.
+export const StaffOnlyTreatmentApproaches: string[] = ['MIND-PATH Study'];
 
 export const TreatmentApproaches = TreatmentApproachQuestions.map(fq => fq.value as Feature);
 
@@ -550,13 +560,15 @@ export const Uses = UseQuestions.map(uq => uq.value as Use);
 // Legacy Uses value, kept in sync from the Canada country answer until we confirm no other organization still reads it
 export const LegacyCanadaUse: Use = 'Available in Canada';
 
-export type Country = 'Canada' | 'France' | 'UK' | 'Germany';
+export type Country = 'Canada' | 'France' | 'UK' | 'Germany' | 'Turkey' | 'Brazil';
 
 export const CountryQuestions = [
   { value: tx('Canada'), label: tx('Is the app available in Canada?'), tooltip: tx('Can someone in Canada download and use the app?') },
   { value: tx('France'), label: tx('Is the app available in France?'), tooltip: tx('Can someone in France download and use the app?') },
   { value: tx('UK'), label: tx('Is the app available in the UK?'), tooltip: tx('Can someone in the United Kingdom download and use the app?') },
-  { value: tx('Germany'), label: tx('Is the app available in Germany?'), tooltip: tx('Can someone in Germany download and use the app?') }
+  { value: tx('Germany'), label: tx('Is the app available in Germany?'), tooltip: tx('Can someone in Germany download and use the app?') },
+  { value: tx('Turkey'), label: tx('Is the app available in Turkey?'), tooltip: tx('Can someone in Turkey download and use the app?') },
+  { value: tx('Brazil'), label: tx('Is the app available in Brazil?'), tooltip: tx('Can someone in Brazil download and use the app?') }
 ];
 
 export const Countries = CountryQuestions.map(cq => cq.value as Country);

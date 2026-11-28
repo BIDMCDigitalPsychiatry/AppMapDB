@@ -16,6 +16,7 @@ import {
   FunctionalityQuestions,
   ClinicalFoundationQuestions,
   TreatmentApproachQuestions,
+  StaffOnlyTreatmentApproaches,
   FeatureQuestions,
   EngagementQuestions,
   InputQuestions,
@@ -166,7 +167,19 @@ export const RESEARCH_FREE_TEXT = {
 
 /* ------------------------- Evaluation framework ------------------------ */
 
-export const CONDITION_ITEMS: HelpItem[] = Conditions.filter(c => c !== 'Non-Specific').map(c => ({ value: c, label: c }));
+// 'Non-Specific' (study team, Nov 2026): offered as a choice, listed last, and
+// added automatically once 4 or more specific conditions are ticked.
+export const NON_SPECIFIC = 'Non-Specific';
+export const NON_SPECIFIC_MIN_CONDITIONS = 4;
+
+export const CONDITION_ITEMS: HelpItem[] = [
+  ...Conditions.filter(c => c !== NON_SPECIFIC).map(c => ({ value: c, label: c })),
+  { value: NON_SPECIFIC, label: NON_SPECIFIC, hint: tx('For apps that support many conditions or general mental health. Selected automatically when 4 or more conditions are ticked.') }
+];
+
+/** Applies the Non-Specific rule to a conditions answer: 4+ specific conditions → Non-Specific is added. */
+export const withNonSpecificRule = (conditions: string[]): string[] =>
+  conditions.filter(c => c !== NON_SPECIFIC).length >= NON_SPECIFIC_MIN_CONDITIONS && !conditions.includes(NON_SPECIFIC) ? [...conditions, NON_SPECIFIC] : conditions;
 
 export const COST_ITEMS = fromModel(CostQuestions, {
   'Free to Download': {
@@ -329,7 +342,8 @@ export const CLINICAL_ITEMS = fromModel(ClinicalFoundationQuestions, {
   }
 });
 
-export const TREATMENT_ITEMS = fromModel(TreatmentApproachQuestions, {
+// Staff-only values (e.g. MIND-PATH Study) are left out: a submitter can't know them.
+export const TREATMENT_ITEMS = fromModel(TreatmentApproachQuestions.filter(q => !StaffOnlyTreatmentApproaches.includes(q.value)), {
   ACT: { label: tx('Does the app use Acceptance and Commitment Therapy (ACT)?'), hint: tx('The app must explicitly say it uses or is based on ACT.') },
   CBT: { label: tx('Does the app use Cognitive Behavioral Therapy (CBT)?'), hint: tx('The app must explicitly say it uses or is based on CBT.') },
   DBT: { label: tx('Does the app use Dialectical Behavior Therapy (DBT)?'), hint: tx('The app must explicitly say it uses or is based on DBT.') },
@@ -446,7 +460,9 @@ export const COUNTRY_ITEMS = fromModel(CountryQuestions, {
   Canada: { label: tx('Is the app available in Canada?'), hint: tx('Someone in Canada can download and use it.') },
   France: { label: tx('Is the app available in France?'), hint: tx('Someone in France can download and use it.') },
   UK: { label: tx('Is the app available in the UK?'), hint: tx('Someone in the United Kingdom can download and use it.') },
-  Germany: { label: tx('Is the app available in Germany?'), hint: tx('Someone in Germany can download and use it.') }
+  Germany: { label: tx('Is the app available in Germany?'), hint: tx('Someone in Germany can download and use it.') },
+  Turkey: { label: tx('Is the app available in Turkey?'), hint: tx('Someone in Turkey can download and use it.') },
+  Brazil: { label: tx('Is the app available in Brazil?'), hint: tx('Someone in Brazil can download and use it.') }
 });
 
 export const ITEMS_BY_FIELD: Record<AnswerField, HelpItem[]> = {
