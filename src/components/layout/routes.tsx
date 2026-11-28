@@ -2,6 +2,7 @@ import { lazy } from 'react';
 import { Redirect, Route, Switch } from 'react-router';
 import Apps from '../pages/Apps';
 import ViewApp, { AppPage } from '../pages/ViewApp';
+import TopicPage from '../pages/TopicPage';
 import { publicUrl } from '../../helpers';
 
 /*
@@ -47,6 +48,8 @@ const Routes = () => {
       <Route exact path={publicUrl('/ViewApp')} children={<ViewApp />} />
       {/* Public app addresses: /apps/<name>-<id>, /fr/apps/…, /de/apps/… (src/appUrl.ts) */}
       <Route exact path={[publicUrl('/apps/:slug'), publicUrl('/fr/apps/:slug'), publicUrl('/de/apps/:slug')]} children={<AppPage />} />
+      {/* Condition / treatment-approach pages: /conditions/<slug>, /approaches/<slug> (+ /fr, /de) (src/seo/topics.ts) */}
+      <Route exact path={['/conditions/:slug', '/approaches/:slug', '/fr/conditions/:slug', '/fr/approaches/:slug', '/de/conditions/:slug', '/de/approaches/:slug'].map(p => publicUrl(p))} children={<TopicPage />} />
       <Route exact path={publicUrl('/Community')} children={<CommunityLayout />} />
       <Route exact path={publicUrl('/Survey')} children={<Survey />} />
       <Route exact path={publicUrl('/SurveyFollowUp')} children={<SurveyFollowUp />} />

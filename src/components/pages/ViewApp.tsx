@@ -14,6 +14,8 @@ import { Pagination, Alert, AlertTitle } from '@mui/material';
 import ViewAppRating from './ViewAppRating';
 import * as Icons from '@mui/icons-material';
 import ViewAppHeader from './ViewAppHeader';
+import AppRelated from './AppRelated';
+import { EMBEDDED_APP } from './embeddedApp';
 import ExpandableDescriptionWithLanguages from '../application/GenericTable/ApplicationsGrid/ExpandableDescriptionWithLanguages';
 import { useLanguage, useT } from '../../i18n';
 import { appDisplayName, appPath, matchesShortId, parseAppPath } from '../../appUrl';
@@ -42,16 +44,6 @@ export default function ViewApp() {
 
 const DEFAULT_TITLE = 'MIND: Find and Compare Mental Health Apps'; // matches index.html
 
-// The app record a statically generated page embeds (scripts/seo/generate.ts), read once at load. It only
-// applies to the app whose page was loaded; later in-app navigation won't match its id.
-const EMBEDDED_APP = (() => {
-  try {
-    const json = document.getElementById('mind-app-data')?.textContent;
-    return json ? JSON.parse(json) : undefined;
-  } catch {
-    return undefined;
-  }
-})();
 
 /**
  * Public app page at /apps/<name>-<id> (and /fr/…, /de/…), see src/appUrl.ts. Arriving from a card, the
@@ -177,7 +169,8 @@ export function ViewAppContent({ app = {}, from }) {
             onClick={handleChangeRoute(publicUrl(from === 'Admin' ? '/Admin' : '/Apps'), {})}
             sx={{ textTransform: 'none', fontWeight: 600 }}
           >
-            {t('Back to results')}
+            {/* Visitors arriving from a search result or a shared link have no results to go back to. */}
+            {from ? t('Back to results') : t('Browse all apps')}
           </Button>
         </Grid>
       )}
@@ -302,6 +295,11 @@ export function ViewAppContent({ app = {}, from }) {
           )}
         </Box>
       </Grid>
+      {!isPwa && (
+        <Grid item xs={12}>
+          <AppRelated app={app} />
+        </Grid>
+      )}
       </Grid>
     </Box>
   );

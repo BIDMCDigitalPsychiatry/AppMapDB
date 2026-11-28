@@ -19,6 +19,11 @@
       "src/components/application/DialogField/YesNoGroup.tsx"
     ]
   },
+  "{{count}} apps tagged “{{topic}}” by MIND raters: {{totallyFree}} totally free, {{privacyPolicy}} with a privacy policy, {{supportingStudies}} with supporting studies. Cost, platforms and evidence for each.": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
   "{{count}} comments": {
     "files": [
       "src/components/application/GenericTable/NewsForum/NewsForumGridItem.tsx"
@@ -108,6 +113,21 @@
   "{{surveyType}} Follow Up Survey": {
     "files": [
       "src/components/pages/Survey/Survey.tsx"
+    ]
+  },
+  "{{topic}} apps evaluated by MIND": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
+  "{{topic}} apps: {{count}} evaluated by MIND": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
+  "{{totallyFree}} totally free · {{privacyPolicy}} with a privacy policy · {{supportingStudies}} with supporting studies · {{ios}} on iOS · {{android}} on Android": {
+    "files": [
+      "src/seo/pageText.ts"
     ]
   },
   "© {{year}} BIDMC Division of Digital Psychiatry": {
@@ -429,6 +449,11 @@
   "All": {
     "files": [
       "src/components/pages/Admin/AppSubmissions.tsx"
+    ]
+  },
+  "All {{count}} “{{topic}}” apps": {
+    "files": [
+      "src/seo/pageText.ts"
     ]
   },
   "All day": {
@@ -764,6 +789,11 @@
       "src/components/application/GenericTable/MyApplicationsPending/columns.tsx"
     ]
   },
+  "Apps are listed alphabetically. MIND does not rank or endorse apps.": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
   "Apps continue to emerge and evolve, there are still many unknowns about the efficacy of technology-based interventions.": {
     "files": [
       "src/components/pages/FrameWorkQuestions/FrameworkQuestions.tsx"
@@ -1066,6 +1096,16 @@
     ]
   },
   "Browse all evaluated apps": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
+  "Browse by condition": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
+  "Browse by treatment approach": {
     "files": [
       "src/seo/pageText.ts"
     ]
@@ -5034,6 +5074,16 @@
       "src/seo/pageText.ts"
     ]
   },
+  "MIND raters tagged {{count}} apps with the supported condition “{{topic}}”. Each app is shown with what its rater recorded in its most recent approved evaluation.": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
+  "MIND raters tagged {{count}} apps with the treatment approach “{{topic}}”. Each app is shown with what its rater recorded in its most recent approved evaluation.": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
   "MIND uses analytics cookies to understand how the site is used so we can improve it. They are only set if you accept.": {
     "files": [
       "src/components/layout/AnalyticsConsentBanner.tsx"
@@ -5543,6 +5593,11 @@
   "Open the free readability test": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
+    ]
+  },
+  "Open these apps in the library": {
+    "files": [
+      "src/seo/pageText.ts"
     ]
   },
   "Open Web Link": {
@@ -6120,7 +6175,8 @@
   },
   "Privacy policy": {
     "files": [
-      "src/components/pages/SubmitApp/steps.tsx"
+      "src/components/pages/SubmitApp/steps.tsx",
+      "src/seo/pageText.ts"
     ]
   },
   "Privacy policy reading level": {
@@ -7476,6 +7532,11 @@
       "src/seo/pageText.ts"
     ]
   },
+  "Supporting studies": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
   "Supporting Studies": {
     "files": [
       "src/components/application/GenericDialog/RateNewApp/templates/ClinicalFoundationInfo.tsx",
@@ -7939,6 +8000,11 @@
   "This is a search tool, not medical care. Please leave out personal health details.": {
     "files": [
       "src/components/pages/SearchAssistant/ConsentNotice.tsx"
+    ]
+  },
+  "This list isn’t available right now.": {
+    "files": [
+      "src/seo/pageText.ts"
     ]
   },
   "This page has moved to {{link}}.": {

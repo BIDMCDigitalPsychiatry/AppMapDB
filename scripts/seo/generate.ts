@@ -25,6 +25,7 @@ import { getAppCountries, withReplacement } from '../../src/database/models/Appl
 import { appDisplayName, appGroupId, appPath, appSlug, shortAppId, type Language } from '../../src/appUrl';
 import { evaluationFields, SITE_NAME, SITE_URL, text } from '../../src/seo/pageText';
 import { appDescription, appTitle, similarApps } from '../../src/seo/appMeta';
+import { buildTopics, currentApprovedApps, topicListEntry, topicPath, topicsForApp, topicStats, TOPIC_FILTER, type Topic } from '../../src/seo/topics';
 import { KNOWN_RETIRED_SLUGS, PATH_HISTORY_FILE, parsePathHistory, parseSitemapSlugs, retiredRedirects, serializePathHistory, slugShortId } from '../../src/seo/retiredPaths';
 
 const BUILD = path.resolve('build');
@@ -68,16 +69,8 @@ const fetchApprovedApps = async (): Promise<any[]> => {
     params.ExclusiveStartKey = page.LastEvaluatedKey;
   } while (page.LastEvaluatedKey);
 
-  // One record per app. Normally the current-index already guarantees that; if the cur flags ever drift
-  // (two approved rows in one group), keep the newest, as the library does.
-  const byGroup = new Map<string, any>();
-  for (const r of rows) {
-    if (r.draft === true || r.delete === true || r.approved !== true) continue;
-    const g = appGroupId(r);
-    const prev = byGroup.get(g);
-    if (!prev || (r.updated ?? 0) > (prev.updated ?? 0)) byGroup.set(g, r);
-  }
-  return Array.from(byGroup.values()).sort((a, b) => appPath(a).localeCompare(appPath(b)));
+  // One record per app: its latest approved rating (shared rule, src/seo/topics.ts).
+  return currentApprovedApps(rows).sort((a, b) => appPath(a).localeCompare(appPath(b)));
 };
 
 /* ------------------------------------------------------------------------------------------ helpers */
@@ -180,10 +173,10 @@ const STATIC_STYLE =
 
 const SEO_REGION = /<!-- seo:start[\s\S]*?<!-- seo:end -->/;
 
-const renderPage = (template: string, head: Head, body = '', data?: any) => {
+const renderPage = (template: string, head: Head, body = '', data?: any, dataId = 'mind-app-data') => {
   if (!SEO_REGION.test(template)) throw new Error('index.html is missing the <!-- seo:start --> … <!-- seo:end --> markers');
   const root = body ? `<div id="root">${STATIC_STYLE}<main class="seo-static">${body}</main></div>` : '<div id="root"></div>';
-  const dataScript = data ? `\n    <script type="application/json" id="mind-app-data">${jsonForScript(data)}</script>` : '';
+  const dataScript = data ? `\n    <script type="application/json" id="${dataId}">${jsonForScript(data)}</script>` : '';
   return template
     .replace(/<html lang="[^"]*">/, `<html lang="${head.lang}">`)
     .replace(SEO_REGION, renderHead(head).trimStart())
@@ -192,7 +185,7 @@ const renderPage = (template: string, head: Head, body = '', data?: any) => {
 
 /* ------------------------------------------------------------------------------------------- pages */
 
-const renderAppBody = (app: any, lang: Language, similar: any[] = []) => {
+const renderAppBody = (app: any, lang: Language, similar: any[] = [], topics: (Topic & { apps: any[] })[] = []) => {
   const name = appDisplayName(app);
   const by = company(app);
   const icon = appIcon(app);
@@ -230,6 +223,11 @@ const renderAppBody = (app: any, lang: Language, similar: any[] = []) => {
       ? `<section><h2>${esc(t(text.storeDescriptionHeading))}</h2><p><em>${esc(t(text.storeDescriptionNote))}</em></p>${paragraphs(truncate(description, 1500))}</section>`
       : '',
     links.length ? `<section><h2>${esc(t(text.getTheApp))}</h2><ul>${links.join('')}</ul></section>` : '',
+    topics.length
+      ? `<section><ul>${topics
+          .map(tp => `<li><a href="${topicPath(tp, lang)}">${esc(t(text.seeAllTopicApps, { count: tp.apps.length, topic: t(tp.value) }))}</a></li>`)
+          .join('')}</ul></section>`
+      : '',
     similar.length
       ? `<section><h2>${esc(t(text.similarAppsHeading))}</h2><ul>${similar
           .map(s => `<li><a href="${esc(appPath(s, lang))}">${esc(appDisplayName(s))}</a></li>`)
@@ -262,7 +260,7 @@ const publicRecord = (app: any) => {
   return copy;
 };
 
-const renderLibraryBody = (apps: any[], lang: Language) => {
+const renderLibraryBody = (apps: any[], lang: Language, topics: (Topic & { apps: any[] })[] = []) => {
   const t = (k: string, v?: any) => tr(lang, k, v);
   const items = apps
     .map(app => {
@@ -276,12 +274,58 @@ const renderLibraryBody = (apps: any[], lang: Language) => {
     `<h1>${esc(t(text.libraryHeading))}</h1>`,
     `<p>${esc(t(text.libraryIntro))}</p>`,
     `<p><a href="/FrameworkQuestions">${esc(t(text.aboutFramework))}</a></p>`,
+    renderTopicLinks(topics, lang),
     `<h2>${esc(t(text.allApps, { count: apps.length }))}</h2>`,
     `<ul>${items}</ul>`
   ].join('');
 };
 
 /* ------------------------------------------------------------------------------- sitemap, llms.txt */
+
+const renderTopicLinks = (topics: (Topic & { apps: any[] })[], lang: Language) => {
+  const t = (k: string, v?: any) => tr(lang, k, v);
+  return (['conditions', 'approaches'] as const)
+    .map(kind => {
+      const list = topics.filter(tp => tp.kind === kind);
+      if (!list.length) return '';
+      const heading = kind === 'conditions' ? text.browseConditions : text.browseApproaches;
+      return `<h2>${esc(t(heading))}</h2><ul>${list
+        .map(tp => `<li><a href="${topicPath(tp, lang)}">${esc(t(tp.value))}</a> (${tp.apps.length})</li>`)
+        .join('')}</ul>`;
+    })
+    .join('');
+};
+
+const topicVars = (tp: Topic & { apps: any[] }, lang: Language) => ({ topic: tr(lang, tp.value), count: tp.apps.length, ...topicStats(tp.apps) });
+
+const renderTopicBody = (tp: Topic & { apps: any[] }, lang: Language, topics: (Topic & { apps: any[] })[]) => {
+  const t = (k: string, v?: any) => tr(lang, k, v);
+  const vars = topicVars(tp, lang);
+  const items = tp.apps
+    .map(app => {
+      const e = topicListEntry(app);
+      const facts = [
+        e.costs.map(v => t(withReplacement(v))).join(', ') || t(text.unknownCost),
+        e.platforms.map(v => t(v)).join(', '),
+        e.privacyPolicy ? t(text.privacyPolicyShort) : '',
+        e.supportingStudies ? t(text.supportingStudiesShort) : '',
+        e.updated ? t(text.lastReviewed, { date: formatDate(lang, e.updated) }) : ''
+      ].filter(Boolean);
+      return `<li><a href="${appPath(app, lang)}">${esc(e.name)}</a> — ${esc(facts.join(' · '))}</li>`;
+    })
+    .join('');
+  const related = topics.filter(o => o !== tp);
+  return [
+    `<nav><a href="${localizedLibraryPath(lang)}">${esc(t(text.backToLibrary))}</a></nav>`,
+    `<h1>${esc(t(text.topicHeading, vars))}</h1>`,
+    `<p>${esc(t(tp.kind === 'conditions' ? text.topicIntroConditions : text.topicIntroApproaches, vars))}</p>`,
+    `<p>${esc(t(text.topicStats, vars))}</p>`,
+    `<p><em>${esc(t(text.topicOrder))}</em></p>`,
+    `<ul>${items}</ul>`,
+    `<p><a href="/FrameworkQuestions">${esc(t(text.aboutFramework))}</a></p>`,
+    renderTopicLinks(related, lang)
+  ].join('');
+};
 
 const sitemapEntry = (loc: string, lastmod: string, alternates?: Partial<Record<Language, string>>) => {
   const alt = alternates
@@ -293,7 +337,7 @@ const sitemapEntry = (loc: string, lastmod: string, alternates?: Partial<Record<
   return `<url><loc>${SITE_URL}${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}${alt}</url>`;
 };
 
-const renderLlmsTxt = (apps: any[]) => {
+const renderLlmsTxt = (apps: any[], topics: (Topic & { apps: any[] })[] = []) => {
   const lines = [
     '# MIND (M-Health Index and Navigation Database)',
     '',
@@ -310,6 +354,14 @@ const renderLlmsTxt = (apps: any[]) => {
     `- [Suggest an app](${SITE_URL}/SuggestApp): suggest an app for evaluation`,
     `- [Sitemap](${SITE_URL}/sitemap.xml)`,
     '',
+    ...(topics.length
+      ? [
+          '## Apps by condition and treatment approach',
+          '',
+          ...topics.map(tp => `- [${tp.value}](${SITE_URL}${topicPath(tp)}): ${tp.apps.length} apps`),
+          ''
+        ]
+      : []),
     `## Evaluated apps (${apps.length})`,
     ''
   ];
@@ -415,6 +467,7 @@ export async function generate() {
   }
 
   const sitemap: string[] = [];
+  const topics = buildTopics(apps);
   const newest = Math.max(...apps.map(a => a.updated ?? 0));
 
   // Library: / (English, canonical), /Apps (same page; canonical points to /), /fr/Apps, /de/Apps.
@@ -428,7 +481,7 @@ export async function generate() {
       alternates: libraryAlternates,
       jsonLd: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/`, inLanguage: lang }]
     };
-    const html = renderPage(template, head, renderLibraryBody(apps, lang));
+    const html = renderPage(template, head, renderLibraryBody(apps, lang, topics));
     if (lang === 'en') {
       write('index.html', html);
       write('Apps.html', html);
@@ -448,6 +501,13 @@ export async function generate() {
     const alternates = Object.fromEntries(LANGUAGES.map(l => [l, appPath(app, l)])) as Record<Language, string>;
     const record = publicRecord(app);
     const similar = similarApps(app, apps);
+    const appTopics = topicsForApp(app, topics) as (Topic & { apps: any[] })[];
+    // Similar apps and topic links for the site to show on this page (ViewApp.tsx), so a visitor arriving
+    // from a search result sees them without loading the whole library.
+    record._extras = {
+      similar: similar.map(o => ({ name: appDisplayName(o), path: appPath(o) })),
+      topics: appTopics.map(tp => ({ kind: tp.kind, value: tp.value, slug: tp.slug, count: tp.apps.length }))
+    };
     for (const lang of LANGUAGES) {
       const t = (k: string, v?: any) => tr(lang, k, v);
       const description = appDescription(app, t, reviewedMonth(lang, app.updated));
@@ -460,8 +520,41 @@ export async function generate() {
         image: appIcon(app) || undefined,
         jsonLd: [appJsonLd(app, lang, description)]
       };
-      write(`${alternates[lang].slice(1)}.html`, renderPage(template, head, renderAppBody(app, lang, similar), record));
+      write(`${alternates[lang].slice(1)}.html`, renderPage(template, head, renderAppBody(app, lang, similar, appTopics), record));
       sitemap.push(sitemapEntry(alternates[lang], isoDate(app.updated), alternates));
+    }
+  }
+
+  // Condition and treatment-approach pages (src/seo/topics.ts).
+  for (const tp of topics) {
+    const alternates = Object.fromEntries(LANGUAGES.map(l => [l, topicPath(tp, l)])) as Record<Language, string>;
+    const data = { kind: tp.kind, value: tp.value, slug: tp.slug, filter: TOPIC_FILTER[tp.kind], stats: topicStats(tp.apps), apps: tp.apps.map(topicListEntry) };
+    const newestInTopic = Math.max(...tp.apps.map(a => a.updated ?? 0));
+    for (const lang of LANGUAGES) {
+      const vars = topicVars(tp, lang);
+      const head: Head = {
+        lang,
+        title: tr(lang, text.topicTitle, vars),
+        description: tr(lang, text.topicDescription, vars),
+        canonical: alternates[lang],
+        alternates,
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CollectionPage',
+            name: tr(lang, text.topicHeading, vars),
+            url: `${SITE_URL}${alternates[lang]}`,
+            inLanguage: lang,
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: tp.apps.length,
+              itemListElement: tp.apps.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}${appPath(a, lang)}`, name: appDisplayName(a) }))
+            }
+          }
+        ]
+      };
+      write(`${alternates[lang].slice(1)}.html`, renderPage(template, head, renderTopicBody(tp, lang, topics), data, 'mind-topic-data'));
+      sitemap.push(sitemapEntry(alternates[lang], isoDate(newestInTopic), alternates));
     }
   }
 
@@ -483,7 +576,7 @@ export async function generate() {
     'sitemap.xml',
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemap.join('\n')}\n</urlset>\n`
   );
-  write('llms.txt', renderLlmsTxt(apps));
+  write('llms.txt', renderLlmsTxt(apps, topics));
 
-  console.log(`[seo] ${apps.length} apps → ${apps.length * LANGUAGES.length} app pages, library, sitemap.xml, llms.txt in ${Date.now() - started} ms`);
+  console.log(`[seo] ${apps.length} apps → ${apps.length * LANGUAGES.length} app pages, ${topics.length} topics → ${topics.length * LANGUAGES.length} topic pages, library, sitemap.xml, llms.txt in ${Date.now() - started} ms`);
 }

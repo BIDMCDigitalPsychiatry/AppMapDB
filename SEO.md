@@ -24,6 +24,7 @@ Every approved app has a permanent address: `/apps/<name>-<id>`, plus `/fr/apps/
 | Output | What it's for |
 |---|---|
 | `apps/<slug>.html`, `fr/apps/…`, `de/apps/…` | One readable page per approved app and language: title, description, MIND's evaluation, rater review, store description, links, up to 6 similar apps (shared conditions, then treatment approaches), structured data, language alternates, and the app's record as JSON so the site shows it immediately |
+| `conditions/<slug>.html`, `approaches/<slug>.html` (+ fr/de) | One page per supported condition / treatment approach with at least 5 apps (`src/seo/topics.ts`; not "Non-Specific" or staff-only tags). Strictly factual: counts of what raters recorded and every app listed alphabetically, from each app's latest approved rating. The site renders them with `TopicPage.tsx`; "Open these apps in the library" applies the matching filter |
 | `apps/<old-slug>.html` (+ fr/de), `app-paths.json` | Redirects from renamed apps' old addresses, and the address history (see App addresses) |
 | `index.html`, `Apps.html`, `Home.html`, `home.html`, `fr/Apps.html`, `de/Apps.html` | The library: every app with a link (`/Home` is linked from the logo and footer; canonical is `/`) |
 | `FrameworkQuestions.html`, `Community.html`, `SuggestApp.html` | Title and description only (the app renders the content), so these answer with 200 instead of 404 |

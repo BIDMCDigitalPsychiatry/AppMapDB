@@ -1718,5 +1718,18 @@
   "Platforms: {{list}}.": "Plateformes : {{list}}.",
   "Similar apps": "Applications similaires",
   "This page has moved to {{link}}.": "Cette page a été déplacée vers {{link}}.",
-  "{{heading}}: {{value}}.": "{{heading}} : {{value}}."
+  "{{heading}}: {{value}}.": "{{heading}} : {{value}}.",
+  "{{count}} apps tagged “{{topic}}” by MIND raters: {{totallyFree}} totally free, {{privacyPolicy}} with a privacy policy, {{supportingStudies}} with supporting studies. Cost, platforms and evidence for each.": "{{count}} applications associées à « {{topic}} » par les évaluateurs MIND : {{totallyFree}} entièrement gratuites, {{privacyPolicy}} avec une politique de confidentialité, {{supportingStudies}} avec des études à l’appui. Coût, plateformes et données probantes pour chacune.",
+  "{{topic}} apps evaluated by MIND": "Applications « {{topic}} » évaluées par MIND",
+  "{{topic}} apps: {{count}} evaluated by MIND": "Applications « {{topic}} » : {{count}} évaluées par MIND",
+  "{{totallyFree}} totally free · {{privacyPolicy}} with a privacy policy · {{supportingStudies}} with supporting studies · {{ios}} on iOS · {{android}} on Android": "{{totallyFree}} entièrement gratuites · {{privacyPolicy}} avec une politique de confidentialité · {{supportingStudies}} avec des études à l’appui · {{ios}} sur iOS · {{android}} sur Android",
+  "All {{count}} “{{topic}}” apps": "Les {{count}} applications « {{topic}} »",
+  "Apps are listed alphabetically. MIND does not rank or endorse apps.": "Les applications sont classées par ordre alphabétique. MIND ne classe ni ne recommande aucune application.",
+  "Browse by condition": "Parcourir par trouble",
+  "Browse by treatment approach": "Parcourir par approche thérapeutique",
+  "MIND raters tagged {{count}} apps with the supported condition “{{topic}}”. Each app is shown with what its rater recorded in its most recent approved evaluation.": "Les évaluateurs MIND ont associé {{count}} applications au trouble pris en charge « {{topic}} ». Chaque application est présentée avec ce que son évaluateur a consigné lors de sa dernière évaluation approuvée.",
+  "MIND raters tagged {{count}} apps with the treatment approach “{{topic}}”. Each app is shown with what its rater recorded in its most recent approved evaluation.": "Les évaluateurs MIND ont associé {{count}} applications à l’approche thérapeutique « {{topic}} ». Chaque application est présentée avec ce que son évaluateur a consigné lors de sa dernière évaluation approuvée.",
+  "Open these apps in the library": "Ouvrir ces applications dans la bibliothèque",
+  "Supporting studies": "Études à l’appui",
+  "This list isn’t available right now.": "Cette liste n’est pas disponible pour le moment."
 }
