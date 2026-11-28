@@ -1709,5 +1709,14 @@
   "Which app did you choose?": "Welche App haben Sie gewählt?",
   "Your answers could not be saved. Check your connection and press Submit again.": "Ihre Antworten konnten nicht gespeichert werden. Prüfen Sie Ihre Verbindung und drücken Sie erneut auf Senden.",
   "For apps that support many conditions or general mental health. Selected automatically when 4 or more conditions are ticked.": "Für Apps, die viele Erkrankungen oder die psychische Gesundheit allgemein abdecken. Wird automatisch ausgewählt, wenn 4 oder mehr Erkrankungen angekreuzt sind.",
-  "We currently do not publish apps that are only available on the web. If the app is also in the App Store or on Google Play, please include those links.": "Apps, die nur im Web verfügbar sind, veröffentlichen wir derzeit nicht. Wenn die App auch im App Store oder bei Google Play erhältlich ist, geben Sie bitte diese Links an."
+  "We currently do not publish apps that are only available on the web. If the app is also in the App Store or on Google Play, please include those links.": "Apps, die nur im Web verfügbar sind, veröffentlichen wir derzeit nicht. Wenn die App auch im App Store oder bei Google Play erhältlich ist, geben Sie bitte diese Links an.",
+  "{{name}}: {{facts}} – MIND evaluation": "{{name}}: {{facts}} – MIND-Bewertung",
+  "MIND evaluation of {{name}}, last reviewed {{date}}.": "MIND-Bewertung von {{name}}, zuletzt bewertet: {{date}}.",
+  "MIND evaluation of {{name}}.": "MIND-Bewertung von {{name}}.",
+  "Cost: {{list}}.": "Kosten: {{list}}.",
+  "Supported conditions: {{list}}.": "Unterstützte Erkrankungen: {{list}}.",
+  "Platforms: {{list}}.": "Plattformen: {{list}}.",
+  "Similar apps": "Ähnliche Apps",
+  "This page has moved to {{link}}.": "Diese Seite wurde nach {{link}} verschoben.",
+  "{{heading}}: {{value}}.": "{{heading}}: {{value}}."
 }

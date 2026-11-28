@@ -22,6 +22,19 @@ export const text = {
 
   appTitle: tx('{{name}} – MIND app evaluation'),
   appDescription: tx('Independent MIND evaluation of {{name}}: cost, privacy, supporting evidence and features.'),
+  // Search-result title/description built from the rater's evaluation (src/seo/appMeta.ts). {{facts}} and
+  // {{list}} are the rater-selected values, shown with the same labels as on the page.
+  appTitleWithFacts: tx('{{name}}: {{facts}} – MIND evaluation'),
+  appDescriptionReviewed: tx('MIND evaluation of {{name}}, last reviewed {{date}}.'),
+  appDescriptionIntro: tx('MIND evaluation of {{name}}.'),
+  costLine: tx('Cost: {{list}}.'),
+  conditionsLine: tx('Supported conditions: {{list}}.'),
+  platformsLine: tx('Platforms: {{list}}.'),
+  fieldLine: tx('{{heading}}: {{value}}.'),
+  privacyHeading: tx('Privacy'),
+  clinicalFoundationHeading: tx('Clinical Foundation'),
+  similarAppsHeading: tx('Similar apps'),
+  movedTo: tx('This page has moved to {{link}}.'),
   by: tx('By {{company}}'),
   evaluationHeading: tx('MIND evaluation'),
   lastReviewed: tx('Last reviewed: {{date}}'),

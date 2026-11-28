@@ -59,6 +59,11 @@
       "src/components/pages/ExploreQuestions.tsx"
     ]
   },
+  "{{heading}}: {{value}}.": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
   "{{installs}} Installs": {
     "files": [
       "src/components/application/DialogField/AndroidStore.tsx"
@@ -72,6 +77,11 @@
   "{{name}} icon": {
     "files": [
       "src/components/application/GenericTable/ApplicationsGrid/ApplicationsGridItem.tsx"
+    ]
+  },
+  "{{name}}: {{facts}} – MIND evaluation": {
+    "files": [
+      "src/seo/pageText.ts"
     ]
   },
   "{{readTime}} read": {
@@ -1789,6 +1799,11 @@
   "Cost, Developer Type, Supported Conditions, Functionalities, Uses, Features, Engagements, Clinical Foundations, Inputs, Outputs and Privacy Options.": {
     "files": [
       "src/components/application/GenericDialog/RegisterPro/ProVersion.js"
+    ]
+  },
+  "Cost: {{list}}.": {
+    "files": [
+      "src/seo/pageText.ts"
     ]
   },
   "Costs less than $10 to download": {
@@ -5009,6 +5024,16 @@
       "src/seo/pageText.ts"
     ]
   },
+  "MIND evaluation of {{name}}, last reviewed {{date}}.": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
+  "MIND evaluation of {{name}}.": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
   "MIND uses analytics cookies to understand how the site is used so we can improve it. They are only set if you accept.": {
     "files": [
       "src/components/layout/AnalyticsConsentBanner.tsx"
@@ -5887,6 +5912,11 @@
       "src/components/pages/SearchHeaderRedux.tsx",
       "src/components/pages/SearchHeaderReduxPending.tsx",
       "src/components/pages/Tour/TourStep.tsx",
+      "src/seo/pageText.ts"
+    ]
+  },
+  "Platforms: {{list}}.": {
+    "files": [
       "src/seo/pageText.ts"
     ]
   },
@@ -7003,6 +7033,11 @@
       "src/components/application/GenericDialog/SignUpSurvey/index.js"
     ]
   },
+  "Similar apps": {
+    "files": [
+      "src/seo/pageText.ts"
+    ]
+  },
   "Single Event": {
     "files": [
       "src/components/application/GenericDialog/Event/index.tsx"
@@ -7433,6 +7468,11 @@
       "src/components/application/GenericPopover/Filter/index.tsx",
       "src/components/application/GenericTable/Applications/columns.tsx",
       "src/components/pages/PublicApplicationsTable.tsx",
+      "src/seo/pageText.ts"
+    ]
+  },
+  "Supported conditions: {{list}}.": {
+    "files": [
       "src/seo/pageText.ts"
     ]
   },
@@ -7899,6 +7939,11 @@
   "This is a search tool, not medical care. Please leave out personal health details.": {
     "files": [
       "src/components/pages/SearchAssistant/ConsentNotice.tsx"
+    ]
+  },
+  "This page has moved to {{link}}.": {
+    "files": [
+      "src/seo/pageText.ts"
     ]
   },
   "This permanently deletes the selected runs with all their recorded actions, assistant transcripts and notes. It cannot be undone.": {
