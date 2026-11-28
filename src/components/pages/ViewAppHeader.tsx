@@ -142,6 +142,8 @@ export default function ViewAppHeader({ app = {} as any, type = 'view', from = u
                       androidLink={androidLink}
                       iosLink={iosLink}
                       webLink={webLink}
+                      appName={name}
+                      linkLocation='app_page'
                     />
                   </Grid>
                 </Grid>

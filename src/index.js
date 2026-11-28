@@ -4,8 +4,10 @@ import './index.css';
 import 'react-quill/dist/quill.snow.css';
 import * as serviceWorker from './serviceWorker';
 import { printHeader } from './helpers';
+import { initAnalyticsEvents } from './analytics/events';
 
 printHeader();
+initAnalyticsEvents();
 
 if (process.env.NODE_ENV === 'development') {
   // 'ResizeObserver loop ...' is a benign browser message (an observer

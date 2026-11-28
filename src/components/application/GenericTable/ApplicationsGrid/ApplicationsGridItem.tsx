@@ -181,7 +181,7 @@ export default function ApplicationsGridItem(props: any) {
 
         {/* Platforms + cost */}
         <Box sx={{ mt: 1.5 }}>
-          <PlatformButtons platforms={platforms} androidLink={androidLink} iosLink={iosLink} webLink={webLink} />
+          <PlatformButtons platforms={platforms} androidLink={androidLink} iosLink={iosLink} webLink={webLink} appName={name} />
           <Typography display='block' color='textSecondary' variant='caption' className={classes.clamp2} sx={{ mt: 0.5 }}>
             {costs.length === 0 ? t('Unknown Cost') : costs.map(c => t(withReplacement(c))).join(' | ')}
           </Typography>

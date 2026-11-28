@@ -74,7 +74,7 @@ export default function ApplicationsGrid(props: Application & AppGridProps) {
           <Grid item style={{ width: 240 }}>
             <Grid container spacing={0}>
               <Grid item xs={12}>
-                <PlatformButtons platforms={platforms} androidLink={androidLink} iosLink={iosLink} webLink={webLink} />
+                <PlatformButtons platforms={platforms} androidLink={androidLink} iosLink={iosLink} webLink={webLink} appName={name} />
               </Grid>
               <Grid item xs={12}>
                 <Typography noWrap color='textSecondary' variant='caption'>

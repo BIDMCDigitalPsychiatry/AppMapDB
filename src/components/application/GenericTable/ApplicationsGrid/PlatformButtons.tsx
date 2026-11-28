@@ -5,6 +5,7 @@ import { createStyles } from '../../../../styles/jss';
 import { onlyUnique, sortAscendingToLower } from '../../../../helpers';
 import { withReplacement } from '../../../../database/models/Application';
 import { useT } from '../../../../i18n';
+import { trackStoreClick, type LinkLocation } from '../../../../analytics/events';
 
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
@@ -23,7 +24,14 @@ const useStyles = makeStyles((theme: Theme) =>
   })
 );
 
-export default function PlatformButtons({ platforms = [], androidLink, iosLink, webLink }) {
+export default function PlatformButtons({
+  platforms = [],
+  androidLink,
+  iosLink,
+  webLink,
+  appName = undefined,
+  linkLocation = 'library' as LinkLocation
+}) {
   const classes = useStyles({});
   const t = useT();
 
@@ -31,10 +39,11 @@ export default function PlatformButtons({ platforms = [], androidLink, iosLink, 
     platform => event => {
       event && event.stopPropagation && event.stopPropagation();
       const url = platform === 'Android' ? androidLink : platform === 'iOS' ? iosLink : webLink;
+      trackStoreClick(platform, appName, linkLocation);
       var win = window.open(url, '_blank');
-      win.focus();
+      win?.focus();
     },
-    [androidLink, iosLink, webLink]
+    [androidLink, iosLink, webLink, appName, linkLocation]
   );
 
   return (

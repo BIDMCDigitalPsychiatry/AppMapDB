@@ -21,6 +21,8 @@ import useHeight from './ViewPort/hooks/useHeight';
 import IntroInstallPromptDialog, { title } from '../application/GenericDialog/IntroInstallPrompt';
 import { useDialogState } from '../application/GenericDialog/useDialogState';
 import { useSessionCheck } from '../../database/session';
+import { useSignedIn } from '../../hooks';
+import { markInternalDevice } from '../../analytics/events';
 
 const useStyles = makeStyles(({ breakpoints, palette, layout }: any) =>
   createStyles({
@@ -64,6 +66,10 @@ const noFooterPaths = ['/Home', '/', '', '/Apps', '/Admin', '/MyRatings'];
 export const noPadPaths = ['/Home', '/', '', '/Apps'];
 
 export default function Layout({ children }) {
+  const signedIn = useSignedIn();
+  React.useEffect(() => {
+    if (signedIn) markInternalDevice(); // staff/rater devices stay out of visitor counts (src/analytics/events.ts)
+  }, [signedIn]);
   // If redux-persist claims a signed-in user, confirm Amplify actually holds
   // a live session; otherwise sign the UI out (see src/database/session.ts).
   useSessionCheck();

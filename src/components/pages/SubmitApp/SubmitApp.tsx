@@ -14,6 +14,7 @@ import { SECTIONS } from './content';
 import { clearDraft, emptyForm, Errors, firstInvalidStep, loadDraft, prepareForSubmit, saveDraft, STEP_IDS, validateStep } from './form';
 import { STEP_COMPONENTS } from './steps';
 import { useT } from '../../../i18n';
+import { trackSuggestSubmit } from '../../../analytics/events';
 
 const setIn = (obj: any, path: string[], value: any): any => {
   const [head, ...rest] = path;
@@ -91,6 +92,7 @@ export default function SubmitApp() {
     setSubmitError('');
     try {
       await submitApp(prepareForSubmit(form));
+      trackSuggestSubmit(form.submitter?.relationship);
       clearDraft();
       setDone(true);
       topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });

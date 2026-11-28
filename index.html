@@ -8,7 +8,8 @@
          unless they accept in the consent banner (src/components/layout/AnalyticsConsentBanner.tsx). Page changes inside the app are tracked by GA4's enhanced
          measurement (browser history events). -->
     <script>
-      if (/(^|\.)mindapps\.org$/.test(location.hostname)) {
+      // Not for automated browsers (navigator.webdriver, headless Chrome): bot visits were inflating user counts.
+      if (/(^|\.)mindapps\.org$/.test(location.hostname) && !navigator.webdriver && !/HeadlessChrome/.test(navigator.userAgent)) {
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('consent', 'default', {
@@ -22,6 +23,11 @@
         try {
           var choice = localStorage.getItem('mindapps-analytics-consent');
           if (choice === 'granted' || choice === 'denied') gtag('consent', 'update', { analytics_storage: choice });
+        } catch (e) {}
+        // Devices where someone has signed in (admins, raters) are internal traffic; the GA4 Internal Traffic
+        // data filter drops them. Set before the first page view (src/analytics/events.ts sets the flag).
+        try {
+          if (localStorage.getItem('mindapps-internal-device') === '1') gtag('set', { traffic_type: 'internal' });
         } catch (e) {}
         gtag('js', new Date());
         gtag('config', 'G-NMVKGDPRMS');
