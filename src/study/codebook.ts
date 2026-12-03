@@ -79,6 +79,12 @@ export const CODEBOOK: CodebookEntry[] = [
     definition:
       'The whole AI search assistant conversation of the trial in one cell, one message per line in order: "Participant: …" or "AI search assistant: …". "[New chat]" marks the participant starting over; "(no reply: …)" means the assistant could not be reached. Empty if the assistant was not used. The Assistant transcripts CSV has the same messages one per row, with times.'
   },
+  {
+    section: RUNS,
+    name: 'final_filters',
+    definition:
+      'The filter tags selected when the trial ended (Stop or Cancel pressed), as "Group: Tag" separated by "; ", e.g. "Conditions: Sleep; Cost: Totally Free". Empty if no filters were selected. Includes filters applied by the AI search assistant. For abandoned or in-progress trials, the filters selected at the last recorded action.'
+  },
   { section: RUNS, name: 'filter_checks', definition: 'Number of filter tags turned on, by any means (checkbox, assistant, chips).' },
   { section: RUNS, name: 'filter_checks_by_assistant', definition: 'The part of filter_checks that the AI search assistant applied.' },
   { section: RUNS, name: 'filter_unchecks', definition: 'Number of filter tags turned off, by any means.' },
@@ -117,10 +123,10 @@ export const CODEBOOK: CodebookEntry[] = [
 
   // ---- Event types
   { section: EVENT_TYPES, name: 'run_start', definition: 'Trial started (details: language, screen size).' },
-  { section: EVENT_TYPES, name: 'run_stop_pressed', definition: 'Stop pressed; the question is shown.' },
+  { section: EVENT_TYPES, name: 'run_stop_pressed', definition: 'Stop pressed; the question is shown. Records the filters selected at that moment (final_filters).' },
   { section: EVENT_TYPES, name: 'run_stop_undone', definition: '"Back to the task" pressed on the question; the trial continues.' },
   { section: EVENT_TYPES, name: 'run_stop', definition: 'Question answered; trial completed.' },
-  { section: EVENT_TYPES, name: 'run_cancel', definition: 'Cancel trial pressed.' },
+  { section: EVENT_TYPES, name: 'run_cancel', definition: 'Cancel trial pressed. Records the filters selected at that moment (final_filters).' },
   { section: EVENT_TYPES, name: 'run_resume', definition: 'The page was reloaded or reopened during a trial and recording picked up again.' },
   { section: EVENT_TYPES, name: 'page_view', definition: 'A site page was shown.' },
   { section: EVENT_TYPES, name: 'filter_check / filter_uncheck', definition: 'A filter tag was turned on / off.' },

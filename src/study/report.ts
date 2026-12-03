@@ -123,8 +123,38 @@ export const transcriptsByRun = (events: StudyEvent[]): Map<string, string> => {
   return out;
 };
 
-// transcripts (from transcriptsByRun) fills the assistant_transcript column.
-export const runsCsv = (runs: StudyRun[], now = Date.now(), transcripts?: Map<string, string>) =>
+// The filters selected when each trial ended, "Category: Value; …", keyed by
+// run id. Stop / Cancel record them (the last such event wins, so "Back to the
+// task" and a later Stop are handled). Trials recorded before that existed
+// are rebuilt by replaying their filter_check / filter_uncheck events from the
+// empty state Start leaves.
+export const finalFiltersByRun = (events: StudyEvent[]): Map<string, string> => {
+  const byRun = new Map<string, StudyEvent[]>();
+  for (const e of events) if (e.runId) byRun.set(e.runId, [...(byRun.get(e.runId) ?? []), e]);
+  const out = new Map<string, string>();
+  byRun.forEach((evs, runId) => {
+    const sorted = [...evs].sort((a, b) => a.seq - b.seq);
+    const snapshot = [...sorted].reverse().find(e => ['run_stop_pressed', 'run_cancel', 'run_stop'].includes(e.type) && Array.isArray(e.data?.filters));
+    if (snapshot) {
+      out.set(runId, (snapshot.data!.filters as string[]).join('; '));
+      return;
+    }
+    const selected = new Map<string, string>();
+    for (const e of sorted) {
+      const { category, value } = e.data ?? {};
+      if (typeof category !== 'string' || typeof value !== 'string') continue;
+      const key = `${category}: ${value}`;
+      if (e.type === 'filter_check') selected.set(key, key);
+      else if (e.type === 'filter_uncheck') selected.delete(key);
+    }
+    out.set(runId, Array.from(selected.keys()).join('; '));
+  });
+  return out;
+};
+
+// transcripts (from transcriptsByRun) fills the assistant_transcript column;
+// finalFilters (from finalFiltersByRun) the final_filters column.
+export const runsCsv = (runs: StudyRun[], now = Date.now(), transcripts?: Map<string, string>, finalFilters?: Map<string, string>) =>
   toCsv(
     [
       'run_id',
@@ -149,6 +179,7 @@ export const runsCsv = (runs: StudyRun[], now = Date.now(), transcripts?: Map<st
       'assistant_wait_s',
       'assistant_final_tags',
       'assistant_transcript',
+      'final_filters',
       'filter_checks',
       'filter_checks_by_assistant',
       'filter_unchecks',
@@ -190,6 +221,7 @@ export const runsCsv = (runs: StudyRun[], now = Date.now(), transcripts?: Map<st
         secs(s?.assistantWaitMs),
         tags,
         transcripts?.get(r._id) ?? '',
+        finalFilters?.get(r._id) ?? '',
         s?.filterChecks,
         s?.filterChecksByAssistant,
         s?.filterUnchecks,

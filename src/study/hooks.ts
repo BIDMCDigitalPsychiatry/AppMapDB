@@ -41,6 +41,10 @@ export const diffFilters = (prev: Filters, next: Filters) => {
   return { checked, unchecked };
 };
 
+// "Category: Value" for every selected filter, as recorded at Stop / Cancel.
+export const filterList = (filters: Filters) =>
+  Object.entries(filters ?? {}).flatMap(([category, values]) => (values ?? []).map(value => `${category}: ${value}`));
+
 /**
  * Mounted once (inside StudyPanel) while an analytics user is signed in:
  * resumes a persisted run, and turns app-wide state changes into events.
@@ -53,6 +57,9 @@ export const useStudyObservers = (active: boolean) => {
 
   const [filters] = useTableFilterValues('Applications');
   const prevFilters = React.useRef<Filters>(filters);
+  React.useEffect(() => {
+    studyTracker.setFilters(filterList(filters));
+  }, [filters]);
   React.useEffect(() => {
     const prev = prevFilters.current;
     prevFilters.current = filters;

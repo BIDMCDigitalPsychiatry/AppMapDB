@@ -66,6 +66,7 @@ export class StudyTracker {
   private inflight: Promise<void> | undefined;
   private failures = 0;
   private filterSource: { source: string; until: number } | undefined;
+  private filters: string[] = []; // the filters selected right now, "Category: Value" (see setFilters)
   private detachDom: (() => void) | undefined;
 
   constructor(private send: Sender = recordStudy, private storage: Storage | undefined = typeof window !== 'undefined' ? window.localStorage : undefined) {
@@ -143,7 +144,7 @@ export class StudyTracker {
     const run = this.state.run;
     if (!run || run.stoppedAt) return;
     this.endScrollBursts();
-    this.track('run_stop_pressed');
+    this.track('run_stop_pressed', { filters: this.filters });
     this.state.run = { ...run, stoppedAt: Date.now() };
     this.save();
     this.emit();
@@ -173,7 +174,7 @@ export class StudyTracker {
     const run = this.state.run;
     if (!run) return;
     this.endScrollBursts();
-    this.track(status === 'completed' ? 'run_stop' : 'run_cancel', answers ? { found: answers.found, ease: answers.ease } : undefined);
+    this.track(status === 'completed' ? 'run_stop' : 'run_cancel', answers ? { found: answers.found, ease: answers.ease } : { filters: this.filters });
     const ended = run.stoppedAt ?? Date.now();
     this.deactivate();
     // Send everything still queued, then the final run row with the answers.
@@ -228,6 +229,11 @@ export class StudyTracker {
    */
   markFilterSource(source: 'assistant' | 'clear' | 'reset', ms = 1500) {
     this.filterSource = { source, until: Date.now() + ms };
+  }
+
+  /** Kept up to date by useStudyObservers, so Stop / Cancel can record the filters selected at the end. */
+  setFilters(filters: string[]) {
+    this.filters = filters;
   }
 
   currentFilterSource() {

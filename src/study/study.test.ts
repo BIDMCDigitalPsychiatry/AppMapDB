@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { StudyTracker } from './tracker';
 import { diffFilters } from './hooks';
-import { displayStatus, eventsCsv, runsCsv, sortRuns, summarizeByWorkflow, toCsv, transcriptCsv, transcriptsByRun, ABANDONED_AFTER_MS } from './report';
+import { displayStatus, eventsCsv, finalFiltersByRun, runsCsv, sortRuns, summarizeByWorkflow, toCsv, transcriptCsv, transcriptsByRun, ABANDONED_AFTER_MS } from './report';
 import { CODEBOOK } from './codebook';
 import type { StudyEvent, StudyRun } from './api';
 
@@ -146,6 +146,48 @@ describe('report', () => {
     const ev = eventsCsv([{ runId: 'r1', seq: 0, type: 'filter_check', t: NOW, elapsedMs: 1500, data: { category: 'Cost', value: 'Totally Free', source: 'manual', activeFilters: 1 } }], [run({ _id: 'r1' })]);
     expect(ev).toContain('r1,a@mind.org,filters-only,0,');
     expect(ev).toContain('filter_check,,Cost,Totally Free,manual,,,"{""activeFilters"":1}"');
+  });
+});
+
+describe('final filters', () => {
+  it('records the selected filters when Stop or Cancel is pressed', async () => {
+    const tr = new StudyTracker(vi.fn().mockResolvedValue({ ok: true }), memoryStorage());
+    tr.start('a@mind.org', { id: 'filters-only', label: 'Filters only' });
+    tr.setFilters(['Conditions: Sleep', 'Cost: Totally Free']);
+    tr.pressStop();
+    expect(tr.pending().find(e => e.type === 'run_stop_pressed')!.data).toEqual({ filters: ['Conditions: Sleep', 'Cost: Totally Free'] });
+    tr.undoStop();
+    tr.setFilters([]);
+    const sent = vi.fn().mockResolvedValue({ ok: true });
+    const tr2 = new StudyTracker(sent, memoryStorage());
+    tr2.start('a@mind.org', { id: 'filters-only', label: 'Filters only' });
+    tr2.setFilters(['Platforms: iOS']);
+    await tr2.cancel();
+    const events = sent.mock.calls.flatMap(c => c[0].events);
+    expect(events.find((e: any) => e.type === 'run_cancel').data).toEqual({ filters: ['Platforms: iOS'] });
+  });
+
+  it('uses the last Stop / Cancel snapshot, else replays the filter events', () => {
+    const ev = (runId: string, seq: number, type: string, data?: any): StudyEvent => ({ runId, seq, type, t: NOW, elapsedMs: 0, data });
+    const map = finalFiltersByRun([
+      // r1: stopped, went back to the task, changed a filter, stopped again
+      ev('r1', 1, 'run_stop_pressed', { filters: ['Conditions: Sleep'] }),
+      ev('r1', 2, 'run_stop_undone'),
+      ev('r1', 4, 'run_stop_pressed', { filters: ['Conditions: Sleep', 'Cost: Totally Free'] }),
+      ev('r1', 3, 'filter_check', { category: 'Cost', value: 'Totally Free' }),
+      // r2: recorded before the snapshot existed
+      ev('r2', 1, 'filter_check', { category: 'Conditions', value: 'Sleep' }),
+      ev('r2', 2, 'filter_check', { category: 'Cost', value: 'Totally Free' }),
+      ev('r2', 3, 'filter_uncheck', { category: 'Conditions', value: 'Sleep' }),
+      // r3: no filters at the end
+      ev('r3', 1, 'run_stop_pressed', { filters: [] })
+    ]);
+    expect(map.get('r1')).toBe('Conditions: Sleep; Cost: Totally Free');
+    expect(map.get('r2')).toBe('Cost: Totally Free');
+    expect(map.get('r3')).toBe('');
+    const csv = runsCsv([run({ _id: 'r1' })], NOW, undefined, map);
+    const [header, line] = csv.trim().split('\r\n');
+    expect(line.split(',')[header.split(',').indexOf('final_filters')]).toBe('Conditions: Sleep; Cost: Totally Free');
   });
 });
 
