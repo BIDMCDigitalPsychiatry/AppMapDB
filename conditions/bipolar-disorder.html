@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Google Analytics 4 (property "mindapps.org" in the MIND account). Production hostnames only, so local
+         dev and previews aren't counted. Consent Mode: analytics storage is denied by default for visitors in the
+         EEA, UK and Switzerland (Google applies the region server-side), so no analytics cookies are set for them
+         unless they accept in the consent banner (src/components/layout/AnalyticsConsentBanner.tsx). Page changes inside the app are tracked by GA4's enhanced
+         measurement (browser history events). -->
+    <script>
+      // Not for automated browsers (navigator.webdriver, headless Chrome): bot visits were inflating user counts.
+      if (/(^|\.)mindapps\.org$/.test(location.hostname) && !navigator.webdriver && !/HeadlessChrome/.test(navigator.userAgent)) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('consent', 'default', {
+          ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+          region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL',
+                   'PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+        });
+        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+        // A choice made in the consent banner (src/analytics/consent.ts, same storage key) applies before the
+        // first page view is sent.
+        try {
+          var choice = localStorage.getItem('mindapps-analytics-consent');
+          if (choice === 'granted' || choice === 'denied') gtag('consent', 'update', { analytics_storage: choice });
+        } catch (e) {}
+        // Devices where someone has signed in (admins, raters) are internal traffic; the GA4 Internal Traffic
+        // data filter drops them. Set before the first page view (src/analytics/events.ts sets the flag).
+        try {
+          if (localStorage.getItem('mindapps-internal-device') === '1') gtag('set', { traffic_type: 'internal' });
+        } catch (e) {}
+        gtag('js', new Date());
+        gtag('config', 'G-NMVKGDPRMS');
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NMVKGDPRMS';
+        document.head.appendChild(s);
+      }
+    </script>
+    <link rel="icon" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="google-site-verification" content="W_RJ9COb6zt36nIh3LrgbTq6MR5CfYyrtdBZiO101cU" />
+    <title>Bipolar Disorder apps: 10 evaluated by MIND</title>
+    <meta name="description" content="10 apps tagged “Bipolar Disorder” by MIND raters: 4 totally free, 10 with a privacy policy, 1 with supporting studies. Cost, platforms and evidence for each." />
+    <link rel="canonical" href="https://mindapps.org/conditions/bipolar-disorder" />
+    <link rel="alternate" hreflang="en" href="https://mindapps.org/conditions/bipolar-disorder" />
+    <link rel="alternate" hreflang="fr" href="https://mindapps.org/fr/conditions/bipolar-disorder" />
+    <link rel="alternate" hreflang="de" href="https://mindapps.org/de/conditions/bipolar-disorder" />
+    <link rel="alternate" hreflang="x-default" href="https://mindapps.org/conditions/bipolar-disorder" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIND" />
+    <meta property="og:title" content="Bipolar Disorder apps: 10 evaluated by MIND" />
+    <meta property="og:description" content="10 apps tagged “Bipolar Disorder” by MIND raters: 4 totally free, 10 with a privacy policy, 1 with supporting studies. Cost, platforms and evidence for each." />
+    <meta property="og:url" content="https://mindapps.org/conditions/bipolar-disorder" />
+    <meta property="og:image" content="https://mindapps.org/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Bipolar Disorder apps evaluated by MIND","url":"https://mindapps.org/conditions/bipolar-disorder","inLanguage":"en","mainEntity":{"@type":"ItemList","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://mindapps.org/apps/bipolar-mood-tracker-and-meds-06ae2d61","name":"Bipolar Mood Tracker & Meds"},{"@type":"ListItem","position":2,"url":"https://mindapps.org/apps/bipolar-mood-tracker-e4c882bc","name":"Bipolar Mood Tracker°"},{"@type":"ListItem","position":3,"url":"https://mindapps.org/apps/bipolar-uk-mood-tracker-0ad8c085","name":"Bipolar UK Mood Tracker"},{"@type":"ListItem","position":4,"url":"https://mindapps.org/apps/breeze-start-self-discovery-d971202d","name":"Breeze: Start Self-Discovery"},{"@type":"ListItem","position":5,"url":"https://mindapps.org/apps/dbt-travel-guide-45dfccf9","name":"DBT Travel Guide"},{"@type":"ListItem","position":6,"url":"https://mindapps.org/apps/emoods-bipolar-mood-tracker-79d779fc","name":"eMoods Bipolar Mood Tracker"},{"@type":"ListItem","position":7,"url":"https://mindapps.org/apps/flamingo-mood-tracker-diary-48c7f0e2","name":"Flamingo - Mood Tracker, Diary"},{"@type":"ListItem","position":8,"url":"https://mindapps.org/apps/juli-chronic-condition-tracker-16defed4","name":"juli chronic condition tracker"},{"@type":"ListItem","position":9,"url":"https://mindapps.org/apps/mental-health-bpd-feeltracker-2c036ed2","name":"Mental Health BPD Feeltracker"},{"@type":"ListItem","position":10,"url":"https://mindapps.org/apps/waco-guide-psychopharmacology-01bdcebb","name":"Waco Guide- Psychopharmacology"}]}}</script>
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <!-- manifest.json provides metadata used when the app is installed to a home screen -->
+    <link rel="manifest" href="/manifest.json" />
+    <script type="module" crossorigin src="/assets/index-CDw2ki-n.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-ChbXY_Ci.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><style>.seo-static{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:860px;margin:0 auto;padding:24px 16px;line-height:1.5;color:#1d2433}.seo-static img{border-radius:16px}.seo-static dt{font-weight:600;margin-top:8px}.seo-static dd{margin:0}</style><main class="seo-static"><nav><a href="/">Browse all evaluated apps</a></nav><h1>Bipolar Disorder apps evaluated by MIND</h1><p>MIND raters tagged 10 apps with the supported condition “Bipolar Disorder”. Each app is shown with what its rater recorded in its most recent approved evaluation.</p><p>4 totally free · 10 with a privacy policy · 1 with supporting studies · 10 on iOS · 7 on Android</p><p><em>Apps are listed alphabetically. MIND does not rank or endorse apps.</em></p><ul><li><a href="/apps/bipolar-mood-tracker-and-meds-06ae2d61">Bipolar Mood Tracker &amp; Meds</a> — Free to Download, In-App Purchase, Subscription · Android, iOS · Privacy policy · Last reviewed: November 1, 2026</li><li><a href="/apps/bipolar-mood-tracker-e4c882bc">Bipolar Mood Tracker°</a> — Free to Download, In-App Purchase, Subscription · iOS · Privacy policy · Last reviewed: September 23, 2026</li><li><a href="/apps/bipolar-uk-mood-tracker-0ad8c085">Bipolar UK Mood Tracker</a> — Free to Download, Totally Free · Android, iOS, Web · Privacy policy · Last reviewed: September 14, 2026</li><li><a href="/apps/breeze-start-self-discovery-d971202d">Breeze: Start Self-Discovery</a> — Free to Download, In-App Purchase, Subscription, Payment · Android, iOS, Web · Privacy policy · Last reviewed: June 9, 2026</li><li><a href="/apps/dbt-travel-guide-45dfccf9">DBT Travel Guide</a> — Free to Download, Totally Free · Android, iOS · Privacy policy · Last reviewed: November 11, 2026</li><li><a href="/apps/emoods-bipolar-mood-tracker-79d779fc">eMoods Bipolar Mood Tracker</a> — Free to Download, In-App Purchase, Payment · Android, iOS, Web · Privacy policy · Supporting studies · Last reviewed: September 25, 2026</li><li><a href="/apps/flamingo-mood-tracker-diary-48c7f0e2">Flamingo - Mood Tracker, Diary</a> — Free to Download, In-App Purchase, Subscription · iOS · Privacy policy · Last reviewed: October 3, 2026</li><li><a href="/apps/juli-chronic-condition-tracker-16defed4">juli chronic condition tracker</a> — Free to Download, Totally Free · Android, iOS · Privacy policy · Last reviewed: September 21, 2026</li><li><a href="/apps/mental-health-bpd-feeltracker-2c036ed2">Mental Health BPD Feeltracker</a> — Free to Download, Subscription, In-App Purchase · iOS · Privacy policy · Last reviewed: June 9, 2026</li><li><a href="/apps/waco-guide-psychopharmacology-01bdcebb">Waco Guide- Psychopharmacology</a> — Free to Download, Totally Free · Android, iOS, Web · Privacy policy · Last reviewed: November 5, 2026</li></ul><p><a href="/FrameworkQuestions">How apps are evaluated</a></p><h2>Browse by condition</h2><ul><li><a href="/conditions/add-adhd">ADD/ADHD</a> (10)</li><li><a href="/conditions/cardiovascular-health">Cardiovascular Health</a> (41)</li><li><a href="/conditions/eating-disorders">Eating Disorders</a> (20)</li><li><a href="/conditions/headache">Headache</a> (16)</li><li><a href="/conditions/mood-disorders">Mood Disorders</a> (29)</li><li><a href="/conditions/ocd">OCD</a> (6)</li><li><a href="/conditions/pain">Pain</a> (10)</li><li><a href="/conditions/ptsd">PTSD</a> (8)</li><li><a href="/conditions/self-harm">Self-Harm</a> (10)</li><li><a href="/conditions/sleep">Sleep</a> (62)</li><li><a href="/conditions/stress-and-anxiety">Stress &amp; Anxiety</a> (90)</li><li><a href="/conditions/substance-use">Substance Use</a> (15)</li><li><a href="/conditions/substance-use-alcohol">Substance Use (Alcohol)</a> (36)</li><li><a href="/conditions/substance-use-smoking-and-tobacco">Substance Use (Smoking &amp; Tobacco)</a> (47)</li></ul><h2>Browse by treatment approach</h2><ul><li><a href="/approaches/act">ACT</a> (15)</li><li><a href="/approaches/cbt">CBT</a> (80)</li><li><a href="/approaches/dbt">DBT</a> (16)</li><li><a href="/approaches/icbt-or-sleep-therapy">iCBT or Sleep Therapy</a> (23)</li><li><a href="/approaches/mindfulness">Mindfulness</a> (221)</li><li><a href="/approaches/physical-health-exercises">Physical Health Exercises</a> (38)</li></ul></main></div>
+    <script type="application/json" id="mind-topic-data">{"kind":"conditions","value":"Bipolar Disorder","slug":"bipolar-disorder","filter":"Conditions","stats":{"total":10,"totallyFree":4,"privacyPolicy":10,"supportingStudies":1,"ios":10,"android":7},"apps":[{"name":"Bipolar Mood Tracker & Meds","path":"/apps/bipolar-mood-tracker-and-meds-06ae2d61","shortPath":"bipolar-mood-tracker-and-meds-06ae2d61","costs":["Free to Download","In-App Purchase","Subscription"],"platforms":["Android","iOS"],"privacyPolicy":true,"supportingStudies":false,"updated":1793547774294},{"name":"Bipolar Mood Tracker°","path":"/apps/bipolar-mood-tracker-e4c882bc","shortPath":"bipolar-mood-tracker-e4c882bc","costs":["Free to Download","In-App Purchase","Subscription"],"platforms":["iOS"],"privacyPolicy":true,"supportingStudies":false,"updated":1790172310495},{"name":"Bipolar UK Mood Tracker","path":"/apps/bipolar-uk-mood-tracker-0ad8c085","shortPath":"bipolar-uk-mood-tracker-0ad8c085","costs":["Free to Download","Totally Free"],"platforms":["Android","iOS","Web"],"privacyPolicy":true,"supportingStudies":false,"updated":1789399957760},{"name":"Breeze: Start Self-Discovery","path":"/apps/breeze-start-self-discovery-d971202d","shortPath":"breeze-start-self-discovery-d971202d","costs":["Free to Download","In-App Purchase","Subscription","Payment"],"platforms":["Android","iOS","Web"],"privacyPolicy":true,"supportingStudies":false,"updated":1781023062604},{"name":"DBT Travel Guide","path":"/apps/dbt-travel-guide-45dfccf9","shortPath":"dbt-travel-guide-45dfccf9","costs":["Free to Download","Totally Free"],"platforms":["Android","iOS"],"privacyPolicy":true,"supportingStudies":false,"updated":1794443814904},{"name":"eMoods Bipolar Mood Tracker","path":"/apps/emoods-bipolar-mood-tracker-79d779fc","shortPath":"emoods-bipolar-mood-tracker-79d779fc","costs":["Free to Download","In-App Purchase","Payment"],"platforms":["Android","iOS","Web"],"privacyPolicy":true,"supportingStudies":true,"updated":1790366963436},{"name":"Flamingo - Mood Tracker, Diary","path":"/apps/flamingo-mood-tracker-diary-48c7f0e2","shortPath":"flamingo-mood-tracker-diary-48c7f0e2","costs":["Free to Download","In-App Purchase","Subscription"],"platforms":["iOS"],"privacyPolicy":true,"supportingStudies":false,"updated":1791080740215},{"name":"juli chronic condition tracker","path":"/apps/juli-chronic-condition-tracker-16defed4","shortPath":"juli-chronic-condition-tracker-16defed4","costs":["Free to Download","Totally Free"],"platforms":["Android","iOS"],"privacyPolicy":true,"supportingStudies":false,"updated":1789998975231},{"name":"Mental Health BPD Feeltracker","path":"/apps/mental-health-bpd-feeltracker-2c036ed2","shortPath":"mental-health-bpd-feeltracker-2c036ed2","costs":["Free to Download","Subscription","In-App Purchase"],"platforms":["iOS"],"privacyPolicy":true,"supportingStudies":false,"updated":1781023008455},{"name":"Waco Guide- Psychopharmacology","path":"/apps/waco-guide-psychopharmacology-01bdcebb","shortPath":"waco-guide-psychopharmacology-01bdcebb","costs":["Free to Download","Totally Free"],"platforms":["Android","iOS","Web"],"privacyPolicy":true,"supportingStudies":false,"updated":1793897565659}]}</script>
+  </body>
+</html>

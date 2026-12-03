@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Google Analytics 4 (property "mindapps.org" in the MIND account). Production hostnames only, so local
+         dev and previews aren't counted. Consent Mode: analytics storage is denied by default for visitors in the
+         EEA, UK and Switzerland (Google applies the region server-side), so no analytics cookies are set for them
+         unless they accept in the consent banner (src/components/layout/AnalyticsConsentBanner.tsx). Page changes inside the app are tracked by GA4's enhanced
+         measurement (browser history events). -->
+    <script>
+      // Not for automated browsers (navigator.webdriver, headless Chrome): bot visits were inflating user counts.
+      if (/(^|\.)mindapps\.org$/.test(location.hostname) && !navigator.webdriver && !/HeadlessChrome/.test(navigator.userAgent)) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('consent', 'default', {
+          ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+          region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL',
+                   'PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+        });
+        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+        // A choice made in the consent banner (src/analytics/consent.ts, same storage key) applies before the
+        // first page view is sent.
+        try {
+          var choice = localStorage.getItem('mindapps-analytics-consent');
+          if (choice === 'granted' || choice === 'denied') gtag('consent', 'update', { analytics_storage: choice });
+        } catch (e) {}
+        // Devices where someone has signed in (admins, raters) are internal traffic; the GA4 Internal Traffic
+        // data filter drops them. Set before the first page view (src/analytics/events.ts sets the flag).
+        try {
+          if (localStorage.getItem('mindapps-internal-device') === '1') gtag('set', { traffic_type: 'internal' });
+        } catch (e) {}
+        gtag('js', new Date());
+        gtag('config', 'G-NMVKGDPRMS');
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NMVKGDPRMS';
+        document.head.appendChild(s);
+      }
+    </script>
+    <link rel="icon" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="google-site-verification" content="W_RJ9COb6zt36nIh3LrgbTq6MR5CfYyrtdBZiO101cU" />
+    <title>BetterACT: Kostenloser Download, Komplett kostenlos – MIND-Bewertung</title>
+    <meta name="description" content="MIND-Bewertung von BetterACT, zuletzt bewertet: Aug. 2026. Kosten: Kostenloser Download, Komplett kostenlos. Datenschutz: Datenschutzerklärung vorhanden. Plattformen: iOS, Web." />
+    <link rel="canonical" href="https://mindapps.org/de/apps/betteract-e572a451" />
+    <link rel="alternate" hreflang="en" href="https://mindapps.org/apps/betteract-e572a451" />
+    <link rel="alternate" hreflang="fr" href="https://mindapps.org/fr/apps/betteract-e572a451" />
+    <link rel="alternate" hreflang="de" href="https://mindapps.org/de/apps/betteract-e572a451" />
+    <link rel="alternate" hreflang="x-default" href="https://mindapps.org/apps/betteract-e572a451" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIND" />
+    <meta property="og:title" content="BetterACT: Kostenloser Download, Komplett kostenlos – MIND-Bewertung" />
+    <meta property="og:description" content="MIND-Bewertung von BetterACT, zuletzt bewertet: Aug. 2026. Kosten: Kostenloser Download, Komplett kostenlos. Datenschutz: Datenschutzerklärung vorhanden. Plattformen: iOS, Web." />
+    <meta property="og:url" content="https://mindapps.org/de/apps/betteract-e572a451" />
+    <meta property="og:image" content="https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/d5/23/ae/d523ae54-cbea-41f0-ede9-18d4d3053778/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BetterACT","url":"https://mindapps.org/de/apps/betteract-e572a451","description":"MIND-Bewertung von BetterACT, zuletzt bewertet: Aug. 2026. Kosten: Kostenloser Download, Komplett kostenlos. Datenschutz: Datenschutzerklärung vorhanden. Plattformen: iOS, Web.","applicationCategory":"HealthApplication","operatingSystem":"iOS, Web","image":"https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/d5/23/ae/d523ae54-cbea-41f0-ede9-18d4d3053778/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg","author":{"@type":"Organization","name":"8D Games"},"dateModified":"2026-08-17","inLanguage":"de"}</script>
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <!-- manifest.json provides metadata used when the app is installed to a home screen -->
+    <link rel="manifest" href="/manifest.json" />
+    <script type="module" crossorigin src="/assets/index-CDw2ki-n.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-ChbXY_Ci.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><style>.seo-static{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:860px;margin:0 auto;padding:24px 16px;line-height:1.5;color:#1d2433}.seo-static img{border-radius:16px}.seo-static dt{font-weight:600;margin-top:8px}.seo-static dd{margin:0}</style><main class="seo-static"><nav><a href="/de/Apps">Alle bewerteten Apps durchsuchen</a></nav><header><img src="https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/d5/23/ae/d523ae54-cbea-41f0-ede9-18d4d3053778/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg" alt="" width="96" height="96" /><h1>BetterACT</h1><p>Von 8D Games</p></header><section><h2>MIND-Bewertung</h2><dl><dt>Kosten</dt><dd>Kostenloser Download, Komplett kostenlos</dd><dt>Plattformen</dt><dd>iOS, Web</dd><dt>Unterstützte Erkrankungen</dt><dd>Unspezifisch</dd><dt>Datenschutz</dt><dd>Datenschutzerklärung vorhanden, Widerspruch gegen Datenerhebung möglich, App gibt Datennutzung und Zweck an, App nennt bestehende Sicherheitsmaßnahmen, Anonymisierte Daten weitergegeben, Daten auf dem Gerät gespeichert</dd><dt>Klinische Grundlage</dt><dd>Gut geschriebene, relevante Inhalte, Hält, was sie verspricht, Für Patienten, Warnhinweis</dd><dt>Funktionen</dt><dd>Produktivität, Journaling, Psychoedukation</dd><dt>Funktionalität</dt><dd>Datenhoheit, Offline</dd><dt>Interaktion</dt><dd>Nutzergenerierte Daten, Gamification (Punkte/Abzeichen), Audio/Musik/Skripte</dd><dt>Therapieansätze</dt><dd>Achtsamkeit, ACT</dd><dt>Eingaben</dt><dd>Tagebuch</dd><dt>Herkunft</dt><dd>Gewinnorientiertes Unternehmen</dd></dl><p>Zuletzt bewertet: 17. August 2026</p><p><a href="/FrameworkQuestions">So werden Apps bewertet</a></p></section><section><h2>Rezension des Bewerters</h2><p><em>Diese Rezension gibt die Meinung der bewertenden Person wieder und stellt keine Empfehlung durch MIND dar.</em></p><p>Very easy app to use. Complete steps in ACT and grow various plants along the way.</p></section><section><h2>Aus dem App-Store</h2><p><em>Beschreibung aus dem App-Store – nicht von MIND geprüft</em></p><p>Improve your psychological flexibility with ACT. Using the BetterACT app, you can start applying ACT when you are on the bus, at home or in a therapy session. Explore the garden of BetterACT and grow your plants as you increase your knowledge and ability in psychological flexibility.</p><p>The BetterACT app was developed in collaboration with leading ACT practitioners.</p></section><section><h2>App herunterladen</h2><ul><li><a href="https://apps.apple.com/us/app/betteract/id1621277545" rel="nofollow">App Store</a></li><li><a href="https://8d-games.nl/en/projecten/betteract/" rel="nofollow">Website</a></li></ul></section><section><ul><li><a href="/de/approaches/act">Alle 15 Apps für „ACT“</a></li><li><a href="/de/approaches/mindfulness">Alle 221 Apps für „Achtsamkeit“</a></li></ul></section><section><h2>Ähnliche Apps</h2><ul><li><a href="/de/apps/thinkladder-self-awareness-e59ad5b3">Thinkladder - Self-awareness</a></li><li><a href="/de/apps/neurture-craving-support-e5a0640d">Neurture: Craving Support</a></li><li><a href="/de/apps/psyhelp-self-therapy-and-stress-49b7923c">Psyhelp: Self-therapy &amp; stress</a></li><li><a href="/de/apps/althea-therapy-64e91d48">Althea Therapy</a></li><li><a href="/de/apps/calm-health-eb9a1289">Calm Health</a></li><li><a href="/de/apps/worrytree-overthinking-and-cbt-72d3b521">WorryTree: Overthinking &amp; CBT</a></li></ul></section></main></div>
+    <script type="application/json" id="mind-app-data">{"uses":["Self Help","Kids Help Phone Approved"],"efficacyStudies":0,"privacies":["Has Privacy Policy","Can Opt Out of Data Collection","App Declares Data Use and Purpose","App Reports Security Measures in Place","Is De-Identified Data Shared","Data Stored on Device"],"treatmentApproaches":["Mindfulness","ACT"],"delete":false,"platforms":["iOS","Web"],"cur":"approved","review":"Very easy app to use. Complete steps in ACT and grow various plants along the way. ","developerTypes":["For Profit Company"],"draft":false,"costs":["Free to Download","Totally Free"],"outputs":[],"functionalities":["Own Your Own Data","Offline"],"efficacyImpact":0,"_id":"5b6046bd07614eef8f2456b84ce8efeb","webLink":"https://8d-games.nl/en/projecten/betteract/","appleStore":{"free":true,"url":"https://apps.apple.com/us/app/betteract/id1621277545?uo=4","appId":"com.Games8D.BetterACT","icon":"https://is1-ssl.mzstatic.com/image/thumb/Purple126/v4/d5/23/ae/d523ae54-cbea-41f0-ede9-18d4d3053778/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-0-0-0-GLES2_U002c0-512MB-85-220-0-0.png/512x512bb.jpg","title":"BetterACT","developer":"8D Games","description":"Improve your psychological flexibility with ACT. Using the BetterACT app, you can start applying ACT when you are on the bus, at home or in a therapy session. Explore the garden of BetterACT and grow your plants as you increase your knowledge and ability in psychological flexibility.\n\nThe BetterACT app was developed in collaboration with leading ACT practitioners.","screenshots":["https://is1-ssl.mzstatic.com/image/thumb/PurpleSource122/v4/12/e9/33/12e93355-f118-debe-f724-ce7563c176f5/996f6ce6-ef03-4804-ad5f-fcdf714fe798_Screenshot_000.png/392x696bb.png","https://is1-ssl.mzstatic.com/image/thumb/PurpleSource112/v4/51/ec/27/51ec2797-8c2c-d98b-205b-16d4653eb428/963c3d98-9c7c-4a84-8d2d-7b1d62222cec_Screenshot_002.png/392x696bb.png","https://is1-ssl.mzstatic.com/image/thumb/PurpleSource126/v4/cd/e1/38/cde13875-4bfa-881b-8f78-d1abce8580aa/82e015ec-011a-4323-bebc-e840fe3ea5ca_Screenshot_003.png/392x696bb.png","https://is1-ssl.mzstatic.com/image/thumb/PurpleSource112/v4/1b/06/85/1b06856b-4a1f-a3d9-65b0-14d3c378244f/e9a91d7d-29f5-4151-8e1a-8d80faefff25_Screenshot_004.png/392x696bb.png","https://is1-ssl.mzstatic.com/image/thumb/PurpleSource112/v4/a6/98/9f/a6989f31-ed66-8bb2-45b5-01bcafe7e3a9/5082fac9-9845-4b83-84c5-eed9f19a1001_Screenshot_005.png/392x696bb.png"]},"iosLink":"https://apps.apple.com/us/app/betteract/id1621277545","conditions":["Non-Specific"],"parent":"821197cc97fd43d3bc9eb94962d23956","readingLevel":"9","inputs":["Diary"],"groupId":"e572a451cdae4e1ba337c840229de9e6","feasibilityImpact":0,"approved":true,"engagements":["User Generated Data","Gamification (Points/Badges)","Audio/Music/Scripts"],"feasibilityStudies":0,"created":1786912569730,"clinicalFoundations":["Well Written Relevant Content","Does What it Claims","Patient Facing","Use Warning"],"updated":1786990079874,"features":["Productivity","Journaling","Psychoeducation"],"_extras":{"similar":[{"name":"Thinkladder - Self-awareness","path":"/apps/thinkladder-self-awareness-e59ad5b3"},{"name":"Neurture: Craving Support","path":"/apps/neurture-craving-support-e5a0640d"},{"name":"Psyhelp: Self-therapy & stress","path":"/apps/psyhelp-self-therapy-and-stress-49b7923c"},{"name":"Althea Therapy","path":"/apps/althea-therapy-64e91d48"},{"name":"Calm Health","path":"/apps/calm-health-eb9a1289"},{"name":"WorryTree: Overthinking & CBT","path":"/apps/worrytree-overthinking-and-cbt-72d3b521"}],"topics":[{"kind":"approaches","value":"ACT","slug":"act","count":15},{"kind":"approaches","value":"Mindfulness","slug":"mindfulness","count":221}]}}</script>
+  </body>
+</html>
