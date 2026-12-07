@@ -1197,6 +1197,11 @@
       "src/database/models/Application.tsx"
     ]
   },
+  "Can someone in India download and use the app?": {
+    "files": [
+      "src/database/models/Application.tsx"
+    ]
+  },
   "Can someone in the United Kingdom download and use the app?": {
     "files": [
       "src/database/models/Application.tsx"
@@ -4265,6 +4270,11 @@
       "src/seo/pageText.ts"
     ]
   },
+  "India": {
+    "files": [
+      "src/database/models/Application.tsx"
+    ]
+  },
   "Individual records with names and identifiers removed. Usage and log data count.": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
@@ -4523,6 +4533,12 @@
     ]
   },
   "Is the app available in Germany?": {
+    "files": [
+      "src/components/pages/SubmitApp/content.ts",
+      "src/database/models/Application.tsx"
+    ]
+  },
+  "Is the app available in India?": {
     "files": [
       "src/components/pages/SubmitApp/content.ts",
       "src/database/models/Application.tsx"
@@ -7171,6 +7187,11 @@
     ]
   },
   "Someone in Germany can download and use it.": {
+    "files": [
+      "src/components/pages/SubmitApp/content.ts"
+    ]
+  },
+  "Someone in India can download and use it.": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
     ]

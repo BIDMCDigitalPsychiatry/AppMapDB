@@ -59,6 +59,7 @@ describe('Country Availability filter', () => {
     expect(passesNormalModeFilters({ countries: ['France'] }, { Countries: ['Canada', 'UK'] })).toBe(false);
     expect(passesNormalModeFilters({ countries: ['Turkey'] }, { Countries: ['Turkey'] })).toBe(true);
     expect(passesNormalModeFilters({ countries: ['Brazil'] }, { Countries: ['Brazil'] })).toBe(true);
+    expect(passesNormalModeFilters({ countries: ['India'] }, { Countries: ['India'] })).toBe(true);
   });
 
   it('offers Turkey as a country', () => {
@@ -67,6 +68,10 @@ describe('Country Availability filter', () => {
 
   it('offers Brazil as a country', () => {
     expect(Countries).toContain('Brazil');
+  });
+
+  it('offers India as a country', () => {
+    expect(Countries).toContain('India');
   });
 
   it('hides the legacy Canada use from the visible Uses', () => {
