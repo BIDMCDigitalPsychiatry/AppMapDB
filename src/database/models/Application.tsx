@@ -560,7 +560,7 @@ export const Uses = UseQuestions.map(uq => uq.value as Use);
 // Legacy Uses value, kept in sync from the Canada country answer until we confirm no other organization still reads it
 export const LegacyCanadaUse: Use = 'Available in Canada';
 
-export type Country = 'Canada' | 'France' | 'UK' | 'Germany' | 'Turkey' | 'Brazil';
+export type Country = 'Canada' | 'France' | 'UK' | 'Germany' | 'Turkey' | 'Brazil' | 'India';
 
 export const CountryQuestions = [
   { value: tx('Canada'), label: tx('Is the app available in Canada?'), tooltip: tx('Can someone in Canada download and use the app?') },
@@ -568,7 +568,8 @@ export const CountryQuestions = [
   { value: tx('UK'), label: tx('Is the app available in the UK?'), tooltip: tx('Can someone in the United Kingdom download and use the app?') },
   { value: tx('Germany'), label: tx('Is the app available in Germany?'), tooltip: tx('Can someone in Germany download and use the app?') },
   { value: tx('Turkey'), label: tx('Is the app available in Turkey?'), tooltip: tx('Can someone in Turkey download and use the app?') },
-  { value: tx('Brazil'), label: tx('Is the app available in Brazil?'), tooltip: tx('Can someone in Brazil download and use the app?') }
+  { value: tx('Brazil'), label: tx('Is the app available in Brazil?'), tooltip: tx('Can someone in Brazil download and use the app?') },
+  { value: tx('India'), label: tx('Is the app available in India?'), tooltip: tx('Can someone in India download and use the app?') }
 ];
 
 export const Countries = CountryQuestions.map(cq => cq.value as Country);
