@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <!-- Google Analytics 4 (property "mindapps.org" in the MIND account). Production hostnames only, so local
+         dev and previews aren't counted. Consent Mode: analytics storage is denied by default for visitors in the
+         EEA, UK and Switzerland (Google applies the region server-side), so no analytics cookies are set for them
+         unless they accept in the consent banner (src/components/layout/AnalyticsConsentBanner.tsx). Page changes inside the app are tracked by GA4's enhanced
+         measurement (browser history events). -->
+    <script>
+      // Not for automated browsers (navigator.webdriver, headless Chrome): bot visits were inflating user counts.
+      if (/(^|\.)mindapps\.org$/.test(location.hostname) && !navigator.webdriver && !/HeadlessChrome/.test(navigator.userAgent)) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('consent', 'default', {
+          ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+          region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL',
+                   'PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']
+        });
+        gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+        // A choice made in the consent banner (src/analytics/consent.ts, same storage key) applies before the
+        // first page view is sent.
+        try {
+          var choice = localStorage.getItem('mindapps-analytics-consent');
+          if (choice === 'granted' || choice === 'denied') gtag('consent', 'update', { analytics_storage: choice });
+        } catch (e) {}
+        // Devices where someone has signed in (admins, raters) are internal traffic; the GA4 Internal Traffic
+        // data filter drops them. Set before the first page view (src/analytics/events.ts sets the flag).
+        try {
+          if (localStorage.getItem('mindapps-internal-device') === '1') gtag('set', { traffic_type: 'internal' });
+        } catch (e) {}
+        gtag('js', new Date());
+        gtag('config', 'G-NMVKGDPRMS');
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NMVKGDPRMS';
+        document.head.appendChild(s);
+      }
+    </script>
+    <link rel="icon" href="/logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="google-site-verification" content="W_RJ9COb6zt36nIh3LrgbTq6MR5CfYyrtdBZiO101cU" />
+    <title>Self-Harm apps: 10 evaluated by MIND</title>
+    <meta name="description" content="10 apps tagged “Self-Harm” by MIND raters: 8 totally free, 8 with a privacy policy, 1 with supporting studies. Cost, platforms and evidence for each." />
+    <link rel="canonical" href="https://mindapps.org/conditions/self-harm" />
+    <link rel="alternate" hreflang="en" href="https://mindapps.org/conditions/self-harm" />
+    <link rel="alternate" hreflang="fr" href="https://mindapps.org/fr/conditions/self-harm" />
+    <link rel="alternate" hreflang="de" href="https://mindapps.org/de/conditions/self-harm" />
+    <link rel="alternate" hreflang="x-default" href="https://mindapps.org/conditions/self-harm" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MIND" />
+    <meta property="og:title" content="Self-Harm apps: 10 evaluated by MIND" />
+    <meta property="og:description" content="10 apps tagged “Self-Harm” by MIND raters: 8 totally free, 8 with a privacy policy, 1 with supporting studies. Cost, platforms and evidence for each." />
+    <meta property="og:url" content="https://mindapps.org/conditions/self-harm" />
+    <meta property="og:image" content="https://mindapps.org/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Self-Harm apps evaluated by MIND","url":"https://mindapps.org/conditions/self-harm","inLanguage":"en","mainEntity":{"@type":"ItemList","numberOfItems":10,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://mindapps.org/apps/be-safe-45ac9a36","name":"Be Safe"},{"@type":"ListItem","position":2,"url":"https://mindapps.org/apps/calm-harm-manage-self-harm-08cc22fd","name":"Calm Harm – manage self-harm"},{"@type":"ListItem","position":3,"url":"https://mindapps.org/apps/embracing-life-095639e4","name":"Embracing Life"},{"@type":"ListItem","position":4,"url":"https://mindapps.org/apps/harmless-self-harm-tracker-80b3648a","name":"HarmLess: Self Harm Tracker"},{"@type":"ListItem","position":5,"url":"https://mindapps.org/apps/prevent-a-suicide-what-to-say-c13d50b9","name":"Prevent A Suicide: What To Say"},{"@type":"ListItem","position":6,"url":"https://mindapps.org/apps/prevent-suicide-highland-b2a94cf7","name":"Prevent Suicide - Highland"},{"@type":"ListItem","position":7,"url":"https://mindapps.org/apps/prevent-suicide-ne-scotland-e1378540","name":"Prevent Suicide - NE Scotland"},{"@type":"ListItem","position":8,"url":"https://mindapps.org/apps/safety-plan-88ae352f","name":"Safety Plan"},{"@type":"ListItem","position":9,"url":"https://mindapps.org/apps/stay-alive-984cbbbe","name":"Stay Alive"},{"@type":"ListItem","position":10,"url":"https://mindapps.org/apps/suicide-safe-4a2f02fc","name":"Suicide Safe"}]}}</script>
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <!-- manifest.json provides metadata used when the app is installed to a home screen -->
+    <link rel="manifest" href="/manifest.json" />
+    <script type="module" crossorigin src="/assets/index-BWJhC0Qx.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-ChbXY_Ci.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><style>.seo-static{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:860px;margin:0 auto;padding:24px 16px;line-height:1.5;color:#1d2433}.seo-static img{border-radius:16px}.seo-static dt{font-weight:600;margin-top:8px}.seo-static dd{margin:0}</style><main class="seo-static"><nav><a href="/">Browse all evaluated apps</a></nav><h1>Self-Harm apps evaluated by MIND</h1><p>MIND raters tagged 10 apps with the supported condition “Self-Harm”. Each app is shown with what its rater recorded in its most recent approved evaluation.</p><p>8 totally free · 8 with a privacy policy · 1 with supporting studies · 10 on iOS · 9 on Android</p><p><em>Apps are listed alphabetically. MIND does not rank or endorse apps.</em></p><ul><li><a href="/apps/be-safe-45ac9a36">Be Safe</a> — Free to Download, Totally Free · Android, iOS · Privacy policy · Last reviewed: October 3, 2026</li><li><a href="/apps/calm-harm-manage-self-harm-08cc22fd">Calm Harm – manage self-harm</a> — Free to Download, Payment · Android, iOS · Last reviewed: August 11, 2026</li><li><a href="/apps/embracing-life-095639e4">Embracing Life</a> — Free to Download, Totally Free · Android, iOS · Privacy policy · Last reviewed: September 16, 2026</li><li><a href="/apps/harmless-self-harm-tracker-80b3648a">HarmLess: Self Harm Tracker</a> — Free to Download, In-App Purchase, Subscription · iOS · Privacy policy · Last reviewed: September 21, 2026</li><li><a href="/apps/prevent-a-suicide-what-to-say-c13d50b9">Prevent A Suicide: What To Say</a> — Free to Download, Totally Free · Android, iOS · Privacy policy · Last reviewed: November 11, 2026</li><li><a href="/apps/prevent-suicide-highland-b2a94cf7">Prevent Suicide - Highland</a> — Free to Download, Totally Free · Android, iOS · Privacy policy · Last reviewed: August 17, 2026</li><li><a href="/apps/prevent-suicide-ne-scotland-e1378540">Prevent Suicide - NE Scotland</a> — Free to Download, Totally Free · Android, iOS, Web · Privacy policy · Last reviewed: August 17, 2026</li><li><a href="/apps/safety-plan-88ae352f">Safety Plan</a> — Free to Download, Totally Free · Android, iOS · Privacy policy · Last reviewed: November 11, 2026</li><li><a href="/apps/stay-alive-984cbbbe">Stay Alive</a> — Free to Download, Totally Free · Android, iOS · Privacy policy · Supporting studies · Last reviewed: November 27, 2026</li><li><a href="/apps/suicide-safe-4a2f02fc">Suicide Safe</a> — Free to Download, Totally Free · Android, iOS, Web · Last reviewed: October 23, 2026</li></ul><p><a href="/FrameworkQuestions">How apps are evaluated</a></p><h2>Browse by condition</h2><ul><li><a href="/conditions/add-adhd">ADD/ADHD</a> (10)</li><li><a href="/conditions/bipolar-disorder">Bipolar Disorder</a> (10)</li><li><a href="/conditions/cardiovascular-health">Cardiovascular Health</a> (41)</li><li><a href="/conditions/eating-disorders">Eating Disorders</a> (20)</li><li><a href="/conditions/headache">Headache</a> (16)</li><li><a href="/conditions/mood-disorders">Mood Disorders</a> (30)</li><li><a href="/conditions/ocd">OCD</a> (7)</li><li><a href="/conditions/pain">Pain</a> (10)</li><li><a href="/conditions/ptsd">PTSD</a> (8)</li><li><a href="/conditions/sleep">Sleep</a> (62)</li><li><a href="/conditions/stress-and-anxiety">Stress &amp; Anxiety</a> (93)</li><li><a href="/conditions/substance-use">Substance Use</a> (15)</li><li><a href="/conditions/substance-use-alcohol">Substance Use (Alcohol)</a> (37)</li><li><a href="/conditions/substance-use-smoking-and-tobacco">Substance Use (Smoking &amp; Tobacco)</a> (47)</li></ul><h2>Browse by treatment approach</h2><ul><li><a href="/approaches/act">ACT</a> (15)</li><li><a href="/approaches/cbt">CBT</a> (81)</li><li><a href="/approaches/dbt">DBT</a> (16)</li><li><a href="/approaches/icbt-or-sleep-therapy">iCBT or Sleep Therapy</a> (23)</li><li><a href="/approaches/mindfulness">Mindfulness</a> (225)</li><li><a href="/approaches/physical-health-exercises">Physical Health Exercises</a> (38)</li></ul></main></div>
+    <script type="application/json" id="mind-topic-data">{"kind":"conditions","value":"Self-Harm","slug":"self-harm","filter":"Conditions","stats":{"total":10,"totallyFree":8,"privacyPolicy":8,"supportingStudies":1,"ios":10,"android":9},"apps":[{"name":"Be Safe","path":"/apps/be-safe-45ac9a36","shortPath":"be-safe-45ac9a36","costs":["Free to Download","Totally Free"],"platforms":["Android","iOS"],"privacyPolicy":true,"supportingStudies":false,"updated":1791078774713},{"name":"Calm Harm – manage self-harm","path":"/apps/calm-harm-manage-self-harm-08cc22fd","shortPath":"calm-harm-manage-self-harm-08cc22fd","costs":["Free to Download","Payment"],"platforms":["Android","iOS"],"privacyPolicy":false,"supportingStudies":false,"updated":1786461852194},{"name":"Embracing Life","path":"/apps/embracing-life-095639e4","shortPath":"embracing-life-095639e4","costs":["Free to Download","Totally Free"],"platforms":["Android","iOS"],"privacyPolicy":true,"supportingStudies":false,"updated":1789568622617},{"name":"HarmLess: Self Harm Tracker","path":"/apps/harmless-self-harm-tracker-80b3648a","shortPath":"harmless-self-harm-tracker-80b3648a","costs":["Free to Download","In-App Purchase","Subscription"],"platforms":["iOS"],"privacyPolicy":true,"supportingStudies":false,"updated":1789999148355},{"name":"Prevent A Suicide: What To Say","path":"/apps/prevent-a-suicide-what-to-say-c13d50b9","shortPath":"prevent-a-suicide-what-to-say-c13d50b9","costs":["Free to Download","Totally Free"],"platforms":["Android","iOS"],"privacyPolicy":true,"supportingStudies":false,"updated":1794443784870},{"name":"Prevent Suicide - Highland","path":"/apps/prevent-suicide-highland-b2a94cf7","shortPath":"prevent-suicide-highland-b2a94cf7","costs":["Free to Download","Totally Free"],"platforms":["Android","iOS"],"privacyPolicy":true,"supportingStudies":false,"updated":1786977570117},{"name":"Prevent Suicide - NE Scotland","path":"/apps/prevent-suicide-ne-scotland-e1378540","shortPath":"prevent-suicide-ne-scotland-e1378540","costs":["Free to Download","Totally Free"],"platforms":["Android","iOS","Web"],"privacyPolicy":true,"supportingStudies":false,"updated":1786977913939},{"name":"Safety Plan","path":"/apps/safety-plan-88ae352f","shortPath":"safety-plan-88ae352f","costs":["Free to Download","Totally Free"],"platforms":["Android","iOS"],"privacyPolicy":true,"supportingStudies":false,"updated":1794423429590},{"name":"Stay Alive","path":"/apps/stay-alive-984cbbbe","shortPath":"stay-alive-984cbbbe","costs":["Free to Download","Totally Free"],"platforms":["Android","iOS"],"privacyPolicy":true,"supportingStudies":true,"updated":1795833378168},{"name":"Suicide Safe","path":"/apps/suicide-safe-4a2f02fc","shortPath":"suicide-safe-4a2f02fc","costs":["Free to Download","Totally Free"],"platforms":["Android","iOS","Web"],"privacyPolicy":false,"supportingStudies":false,"updated":1792772458669}]}</script>
+  </body>
+</html>
