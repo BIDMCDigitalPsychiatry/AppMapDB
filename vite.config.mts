@@ -27,6 +27,9 @@ const jsxInJs: Plugin = {
  */
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'REACT_APP_');
+  // `vite build --mode native` is the iOS/Android app build (capacitor.config.ts): a production build
+  // written to build-native/, so the website's build/ folder (and its 404 and SEO steps) is never touched.
+  const native = mode === 'native';
   return {
     plugins: [jsxInJs, react()],
     envPrefix: 'REACT_APP_',
@@ -41,11 +44,12 @@ export default defineConfig(({ mode }) => {
     },
     define: {
       global: 'window',
-      'process.env.NODE_ENV': JSON.stringify(mode === 'production' ? 'production' : 'development'),
+      'process.env.NODE_ENV': JSON.stringify(mode === 'production' || native ? 'production' : 'development'),
       'process.env.PUBLIC_URL': JSON.stringify(''),
       'process.env.REACT_APP_USE_LOCAL_DATA': JSON.stringify(env.REACT_APP_USE_LOCAL_DATA ?? ''),
       'process.env.REACT_APP_WRITE_API_URL': JSON.stringify(env.REACT_APP_WRITE_API_URL ?? ''),
-      'process.env.REACT_APP_ASSISTANT_URL': JSON.stringify(env.REACT_APP_ASSISTANT_URL ?? '')
+      'process.env.REACT_APP_ASSISTANT_URL': JSON.stringify(env.REACT_APP_ASSISTANT_URL ?? ''),
+      'process.env.REACT_APP_NATIVE': JSON.stringify(native ? 'true' : '')
     },
     optimizeDeps: {
       esbuildOptions: {
@@ -54,7 +58,7 @@ export default defineConfig(({ mode }) => {
     },
     server: { port: 3000, open: false },
     build: {
-      outDir: 'build',
+      outDir: native ? 'build-native' : 'build',
       sourcemap: false
     },
     test: {

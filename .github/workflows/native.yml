@@ -1,0 +1,102 @@
+name: Native apps
+on:
+  pull_request:
+  workflow_dispatch:
+
+# Builds the iOS and Android apps (capacitor.config.ts) from this repo's React app. Unsigned for now:
+# signing, TestFlight and Google Play uploads come once the MIND/BIDMC store accounts are connected.
+#  - Android: a debug APK to install on a phone or the Android Studio emulator (artifact "android-debug-apk").
+#  - iOS: a simulator build, launched in an iPhone simulator and screenshotted (artifact "ios-screenshots"),
+#    because there is no Mac to run it on otherwise.
+concurrency:
+  group: native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build web bundle and copy it into the Android project
+        run: pnpm build:native && npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Use the latest stable Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build web bundle and copy it into the iOS project
+        run: pnpm build:native && npx cap sync ios
+
+      - name: Build for the iOS simulator (unsigned)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath ios-build CODE_SIGNING_ALLOWED=NO build | tail -n 40
+
+      - name: Launch in a simulator and take screenshots
+        run: |
+          mkdir -p screenshots
+          UDID=$(xcrun simctl list devices available -j | jq -r '[.devices[] | .[] | select(.name | startswith("iPhone"))] | last | .udid')
+          NAME=$(xcrun simctl list devices available -j | jq -r --arg u "$UDID" '.devices[] | .[] | select(.udid == $u) | .name')
+          echo "Simulator: $NAME ($UDID)"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" ios-build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$UDID" org.mindapps.app
+          # Give the app time to load the catalog before each screenshot.
+          sleep 25
+          xcrun simctl io "$UDID" screenshot screenshots/01-launch.png
+          sleep 20
+          xcrun simctl io "$UDID" screenshot screenshots/02-loaded.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-screenshots
+          path: screenshots/
+          retention-days: 14
