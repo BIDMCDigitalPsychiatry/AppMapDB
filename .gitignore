@@ -16,6 +16,7 @@
 
 # production
 /build
+/build-native
 
 # misc
 .DS_Store
