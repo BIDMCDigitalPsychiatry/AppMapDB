@@ -10,6 +10,7 @@ import { useAppTableDataInit } from '../pages/useAppTableData';
 import { useSelector } from 'react-redux';
 import { AppState } from '../../store';
 import { searchIndex } from './questions';
+import { isNativeApp } from '../../native/platform';
 
 const useStyles = makeStyles(({ breakpoints, palette, appBarHeight }: any) =>
   createStyles({
@@ -20,7 +21,7 @@ const useStyles = makeStyles(({ breakpoints, palette, appBarHeight }: any) =>
       flexGrow: 1,
       overflow,
       overflowX: 'hidden',
-      height: '100vh',
+      height: isNativeApp() ? 'var(--native-content-height, 100vh)' : '100vh', // the store app's Find tab sits above a tab bar
       backgroundColor: palette.common.white,
       marginLeft: 0,
       [breakpoints.down('sm')]: {

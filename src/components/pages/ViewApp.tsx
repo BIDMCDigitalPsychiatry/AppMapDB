@@ -20,6 +20,7 @@ import ExpandableDescriptionWithLanguages from '../application/GenericTable/Appl
 import { useLanguage, useT } from '../../i18n';
 import { appDisplayName, appPath, matchesShortId, parseAppPath } from '../../appUrl';
 import { useApprovedAppByShortId } from './useAppTableData';
+import { isNativeApp } from '../../native/platform';
 
 const useStyles = makeStyles(({ palette }: any) =>
   createStyles({
@@ -125,6 +126,8 @@ export function ViewAppContent({ app = {}, from }) {
   const t = useT();
   var sm = useFullScreen('sm');
   var isPwa = from === 'pwa';
+  // The store app has its own back arrow in the top bar, and no survey pages (yet).
+  const native = isNativeApp();
 
   const { _id, androidLink, iosLink, appleStore, androidStore, functionalities = [] } = app as any;
 
@@ -162,7 +165,7 @@ export function ViewAppContent({ app = {}, from }) {
     // page and the footer).
     <Box style={{ maxWidth: 1160, margin: '0 auto', padding: sm ? 16 : 32, boxSizing: 'border-box', overflowX: 'hidden' }}>
       <Grid container justifyContent='flex-start' spacing={2}>
-        {!isPwa && (
+        {!isPwa && !native && (
         <Grid item xs={12}>
           <Button
             startIcon={<Icons.ArrowBack />}
@@ -179,7 +182,7 @@ export function ViewAppContent({ app = {}, from }) {
       </Grid>
       <Grid item xs={12}>
         <Divider />
-        {from !== 'pwa' && (
+        {from !== 'pwa' && !native && (
           <Collapse in={open}>
             <Box mt={2}>
               {fromSurvey ? (

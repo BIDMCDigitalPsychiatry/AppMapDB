@@ -9,6 +9,8 @@ import useLogRocketUser from './useLogRocketUser';
 import VersionSelector from './VersionSelector';
 import PwaLayout from '../pwa/PwaLayout';
 import Pwa from '../pwa/Pwa';
+import { isNativeApp } from '../../native/platform';
+import NativeApp from '../../native/NativeApp';
 
 export interface AppRouterProps {
   history?: any;
@@ -23,7 +25,10 @@ function AppRouter(props: AppRouterProps) {
   return (
     // @ts-ignore
     <ConnectedRouter history={history}>
-      {isPwa ? (
+      {isNativeApp() ? (
+        // The iOS/Android store app has its own tab layout (src/native); the website and PWA below are unchanged.
+        <NativeApp />
+      ) : isPwa ? (
         <PwaLayout>
           <Pwa />
         </PwaLayout>

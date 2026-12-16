@@ -132,7 +132,8 @@
   },
   "© {{year}} BIDMC Division of Digital Psychiatry": {
     "files": [
-      "src/components/layout/Footer.tsx"
+      "src/components/layout/Footer.tsx",
+      "src/native/MoreTab.tsx"
     ]
   },
   "1 answer below needs review — the submitter marked it “Not sure”.": {
@@ -513,7 +514,8 @@
   },
   "An objective, evidence-informed database of mental health apps from the BIDMC Division of Digital Psychiatry.": {
     "files": [
-      "src/components/layout/Footer.tsx"
+      "src/components/layout/Footer.tsx",
+      "src/native/MoreTab.tsx"
     ]
   },
   "Analytics User": {
@@ -819,6 +821,11 @@
       "src/components/pages/SubmitApp/content.ts"
     ]
   },
+  "Apps you save will appear here, ready to compare, even without an internet connection.": {
+    "files": [
+      "src/native/SavedTab.tsx"
+    ]
+  },
   "Archive member": {
     "files": [
       "src/components/pages/Team/TeamMemberView.tsx"
@@ -986,7 +993,8 @@
       "src/components/pages/Survey/Survey.tsx",
       "src/components/pages/Team/TeamMemberView.tsx",
       "src/components/pwa/Progress.tsx",
-      "src/components/pwa/PwaAppBar.tsx"
+      "src/components/pwa/PwaAppBar.tsx",
+      "src/native/NativeTopBar.tsx"
     ]
   },
   "Back To Applications": {
@@ -1092,7 +1100,8 @@
   },
   "Browse all apps": {
     "files": [
-      "src/components/pages/ViewApp.tsx"
+      "src/components/pages/ViewApp.tsx",
+      "src/native/SavedTab.tsx"
     ]
   },
   "Browse all evaluated apps": {
@@ -1782,7 +1791,8 @@
   },
   "Contact": {
     "files": [
-      "src/components/layout/Footer.tsx"
+      "src/components/layout/Footer.tsx",
+      "src/native/MoreTab.tsx"
     ]
   },
   "Contact list": {
@@ -2268,7 +2278,8 @@
   },
   "Division of Digital Psychiatry": {
     "files": [
-      "src/components/layout/Footer.tsx"
+      "src/components/layout/Footer.tsx",
+      "src/native/MoreTab.tsx"
     ]
   },
   "Do any features of the app utilize camera input? So profile picture? Or photo diary features? Or video chat?": {
@@ -3952,6 +3963,7 @@
   },
   "How apps are evaluated": {
     "files": [
+      "src/native/MoreTab.tsx",
       "src/seo/pageText.ts"
     ]
   },
@@ -4223,6 +4235,11 @@
   "In a crisis, call or text {{number}}.": {
     "files": [
       "src/components/pages/SearchAssistant/ConsentNotice.tsx"
+    ]
+  },
+  "In a crisis, call or text 988 (US) or your local emergency number.": {
+    "files": [
+      "src/native/MoreTab.tsx"
     ]
   },
   "In an emergency, does the app tell users what to do?": {
@@ -4930,7 +4947,8 @@
   },
   "Made possible by support from the Argosy Foundation": {
     "files": [
-      "src/components/layout/Footer.tsx"
+      "src/components/layout/Footer.tsx",
+      "src/native/MoreTab.tsx"
     ]
   },
   "Mainly information and references rather than activities.": {
@@ -5073,6 +5091,11 @@
   "Microphone?": {
     "files": [
       "src/database/models/Application.tsx"
+    ]
+  },
+  "MIND Apps is an information resource. It does not endorse any app and is not medical advice: talk with a clinician about what is right for you.": {
+    "files": [
+      "src/native/MoreTab.tsx"
     ]
   },
   "MIND evaluation": {
@@ -5360,6 +5383,11 @@
   "No images available": {
     "files": [
       "src/components/general/ImageCarousel.tsx"
+    ]
+  },
+  "No saved apps yet": {
+    "files": [
+      "src/native/SavedTab.tsx"
     ]
   },
   "No Search Criteria Specified": {
@@ -6343,6 +6371,11 @@
   "Rate App": {
     "files": [
       "src/components/pages/ViewAppHeader.tsx"
+    ]
+  },
+  "Rate apps or manage the site at mindapps.org": {
+    "files": [
+      "src/native/MoreTab.tsx"
     ]
   },
   "Rated By": {
@@ -7471,7 +7504,8 @@
   "Suggest an App": {
     "files": [
       "src/components/pages/Community/InterestedAddApp.tsx",
-      "src/components/pages/SubmitApp/SubmitApp.tsx"
+      "src/components/pages/SubmitApp/SubmitApp.tsx",
+      "src/native/MoreTab.tsx"
     ]
   },
   "Suggest an App | MIND": {
@@ -7639,6 +7673,26 @@
   "System Usability Scale:": {
     "files": [
       "src/components/pages/Survey/Survey.tsx"
+    ]
+  },
+  "tab|Browse": {
+    "files": [
+      "src/native/NativeApp.tsx"
+    ]
+  },
+  "tab|Find": {
+    "files": [
+      "src/native/NativeApp.tsx"
+    ]
+  },
+  "tab|More": {
+    "files": [
+      "src/native/NativeApp.tsx"
+    ]
+  },
+  "tab|Saved": {
+    "files": [
+      "src/native/NativeApp.tsx"
     ]
   },
   "Table View": {
@@ -8124,7 +8178,8 @@
   },
   "toggle filter panel": {
     "files": [
-      "src/components/layout/ApplicationBar.tsx"
+      "src/components/layout/ApplicationBar.tsx",
+      "src/native/NativeTopBar.tsx"
     ]
   },
   "Toggle View": {
@@ -8514,7 +8569,8 @@
   },
   "Version": {
     "files": [
-      "src/components/layout/ApplicationBar.tsx"
+      "src/components/layout/ApplicationBar.tsx",
+      "src/native/MoreTab.tsx"
     ]
   },
   "version button group": {

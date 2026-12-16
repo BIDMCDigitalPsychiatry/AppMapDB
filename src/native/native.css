@@ -1,0 +1,19 @@
+/*
+ * Store-app-only styles. Every rule is scoped to html.native-app, a class set only inside the iOS/Android
+ * apps (src/native/platform.ts), so none of this can reach the website or the PWA.
+ *
+ * Pop-ups (side drawers, full-screen dialogs) render at the top of the page, outside the app's padded
+ * layout, so they keep themselves clear of the status bar / notch and the iPhone home indicator.
+ */
+html.native-app .MuiDrawer-modal .MuiDrawer-paper,
+html.native-app .MuiDialog-paperFullScreen {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: border-box;
+}
+
+/* No pull-to-refresh / rubber-band bounce of the whole page; scrolling happens inside each tab. */
+html.native-app,
+html.native-app body {
+  overscroll-behavior: none;
+}
