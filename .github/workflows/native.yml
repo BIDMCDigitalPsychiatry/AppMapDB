@@ -1,6 +1,14 @@
 name: Native apps
 on:
+  # Only PRs that change the app itself. Everything else in src/ reaches the apps as a live update, not a
+  # new app build. To build anyway (e.g. to check how a shared page looks in the app), use "Run workflow".
   pull_request:
+    paths:
+      - 'android/**'
+      - 'ios/**'
+      - 'capacitor.config.ts'
+      - 'src/native/**'
+      - '.github/workflows/native.yml'
   workflow_dispatch:
 
 # Builds the iOS and Android apps (capacitor.config.ts) from this repo's React app. Unsigned for now:
