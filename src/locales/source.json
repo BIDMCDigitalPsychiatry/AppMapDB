@@ -6223,6 +6223,13 @@
       "src/seo/pageText.ts"
     ]
   },
+  "Privacy Policy": {
+    "files": [
+      "src/components/layout/Footer.tsx",
+      "src/components/pages/PrivacyPolicy.tsx",
+      "src/native/MoreTab.tsx"
+    ]
+  },
   "Privacy policy reading level": {
     "files": [
       "src/components/pages/SubmitApp/steps.tsx"

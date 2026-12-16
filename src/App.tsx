@@ -14,6 +14,7 @@ import { isDev, useLayoutTheme } from './helpers';
 import LogRocket from 'logrocket';
 import pkg from '../package.json';
 import ViewPort from './components/layout/ViewPort/ViewPort';
+import { isNativeApp } from './native/platform';
 import { I18nProvider } from './i18n';
 import { LocalizedDatePickers, LocalizedTheme } from './i18n/LocalizedMui';
 
@@ -23,7 +24,8 @@ export const store = configureStore(history, initialState) as any; //Setup the g
 export const getState = store.getState;
 export const persistor = persistStore(store); //Setup the global persistor
 
-pkg.enableLogRocket && !isDev() && LogRocket.init('bidmc/mindapp');
+// Website only: the store apps don't record sessions (see the privacy policy, src/components/pages/PrivacyPolicy.tsx).
+pkg.enableLogRocket && !isDev() && !isNativeApp() && LogRocket.init('bidmc/mindapp');
 
 Amplify.configure(awsconfig);
 

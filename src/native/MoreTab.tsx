@@ -16,7 +16,8 @@ export default function MoreTab() {
 
   const internal = [
     { label: t('Suggest an App'), Icon: Icons.AddCircleOutline, route: publicUrl('/SuggestApp') },
-    { label: t('How apps are evaluated'), Icon: Icons.FactCheckOutlined, route: publicUrl('/FrameworkQuestions') }
+    { label: t('How apps are evaluated'), Icon: Icons.FactCheckOutlined, route: publicUrl('/FrameworkQuestions') },
+    { label: t('Privacy Policy'), Icon: Icons.PrivacyTipOutlined, route: publicUrl('/Privacy') }
   ];
   const external = [
     { label: t('Contact'), secondary: pkg.contactEmail, Icon: Icons.MailOutline, href: `mailto:${pkg.contactEmail}` },

@@ -22,6 +22,7 @@ import { NativeTab, navDepth, setNavDepth, tabForPath, tabPaths } from './naviga
 import './native.css';
 
 const SubmitApp = lazy(() => import('../components/pages/SubmitApp/SubmitApp'));
+const PrivacyPolicy = lazy(() => import('../components/pages/PrivacyPolicy'));
 const FrameworkQuestions = lazy(() => import('../components/pages/FrameWorkQuestions/FrameworkQuestions'));
 
 /*
@@ -87,6 +88,11 @@ function NativeRoutes() {
       <Route exact path={publicUrl('/FrameworkQuestions')}>
         <NativePageLayout back>
           <FrameworkQuestions />
+        </NativePageLayout>
+      </Route>
+      <Route exact path={publicUrl('/Privacy')}>
+        <NativePageLayout back>
+          <PrivacyPolicy />
         </NativePageLayout>
       </Route>
       {/* The app opens on Find; anything else (a website-only page) falls back to it too. */}
