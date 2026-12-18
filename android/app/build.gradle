@@ -2,6 +2,9 @@ apply plugin: 'com.android.application'
 
 // The app's store version and build number: one file for both stores (see src/native/liveUpdate.ts).
 def nativeVersion = new groovy.json.JsonSlurper().parse(rootProject.file('../native-version.json'))
+// Release builds (release.yml) add the workflow run: build*1000 + run, so every Play upload is unique.
+def releaseRun = System.getenv('RELEASE_RUN')
+def nativeVersionCode = releaseRun ? (nativeVersion.build as int) * 1000 + (releaseRun as int) % 1000 : (nativeVersion.build as int)
 
 android {
     namespace = "org.mindapps.app"
@@ -10,7 +13,7 @@ android {
         applicationId "org.mindapps.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode nativeVersion.build as int
+        versionCode nativeVersionCode
         versionName nativeVersion.version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -19,8 +22,22 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Google Play upload key, from the release workflow (.github/workflows/release.yml) only: the keystore
+    // and its passwords live in GitHub secrets, never in the repo. Local release builds are unsigned.
+    def uploadKeystore = System.getenv('ANDROID_KEYSTORE_PATH')
+    signingConfigs {
+        if (uploadKeystore) {
+            upload {
+                storeFile file(uploadKeystore)
+                storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         release {
+            if (uploadKeystore) signingConfig signingConfigs.upload
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

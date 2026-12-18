@@ -15,8 +15,12 @@ import { isNativeApp } from './platform';
  * rolls back to the previous one (notifyAppReady below must run within capacitor.config's appReadyTimeout).
  *
  * minNativeBuild guards native changes: a bundle that needs native code a phone doesn't have yet (a new
- * plugin, say) is skipped until that phone installs the store update with it. Bump "build" in
- * native-version.json whenever native code changes (see native.yml).
+ * plugin, say) is skipped until that phone installs the store update with it. native-version.json:
+ *   build                   the store build number: +1 for every store release (release.yml)
+ *   minBuildForLiveUpdates  set it to that new build when the release adds native code the web code needs;
+ *                           leave it otherwise, so older store builds keep getting live updates
+ * Store builds report "<build>.<run>" (iOS) or build*1000+run (Android) so every upload is unique; see
+ * nativeBuildNumber below.
  *
  * Self-hosted, with the plugin's own update/stats calls to Capgo turned off (capacitor.config.ts).
  */
@@ -28,6 +32,15 @@ const CHECK_EVERY_MS = 30 * 60 * 1000; // on resume, at most every 30 minutes
 export const WEB_VERSION: string = process.env.REACT_APP_WEB_VERSION ?? '';
 
 export type LatestBundle = { version: string; url: string; checksum: string; minNativeBuild: number };
+
+// The native-version.json build a phone runs, from what the OS reports: "3.57" (iOS) → 3, 3057 (Android
+// release, build*1000 + run) → 3, 3 (local builds) → 3.
+export function nativeBuildNumber(reported: string): number {
+  const text = String(reported ?? '').trim();
+  if (text.includes('.')) return parseInt(text, 10);
+  const n = parseInt(text, 10);
+  return n >= 1000 ? Math.floor(n / 1000) : n;
+}
 
 // Whether the published bundle should replace the running one on a phone with this native build.
 export function shouldUpdate(latest: Partial<LatestBundle> | null | undefined, running: string, nativeBuild: number): latest is LatestBundle {
@@ -48,7 +61,7 @@ async function checkForUpdate() {
     if (!response.ok) return;
     const latest = await response.json();
     const info = await CapacitorApp.getInfo();
-    if (!shouldUpdate(latest, WEB_VERSION, parseInt(info.build, 10))) return;
+    if (!shouldUpdate(latest, WEB_VERSION, nativeBuildNumber(info.build))) return;
     if (pending === latest.version) return;
     const bundle = await CapacitorUpdater.download({ url: latest.url, version: latest.version, checksum: latest.checksum });
     await CapacitorUpdater.next({ id: bundle.id }); // applied when the app next goes to the background
