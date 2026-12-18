@@ -6,6 +6,13 @@ import { Capacitor } from '@capacitor/core';
  */
 export const isNativeApp = (): boolean => Capacitor.isNativePlatform();
 
+// The iPhone/iPad app. Apple's review (guideline 2.3.10) rejects apps that show other mobile platforms, so
+// the iOS app leaves out Android and Google Play: the Android store buttons, filter and quiz answer.
+export const isIosApp = (): boolean => Capacitor.getPlatform() === 'ios';
+
+// Platform names an app can be filtered by or opened on, in this build ('Android' left out in the iOS app).
+export const visiblePlatforms = <T extends string>(platforms: T[]): T[] => (isIosApp() ? platforms.filter(p => p !== 'Android') : platforms);
+
 // The app draws edge to edge (under the status bar and the iPhone home indicator); the native layout pads
 // itself with env(safe-area-inset-*), which only reports real values with viewport-fit=cover. Set here at
 // runtime rather than in index.html so the website's viewport stays untouched.

@@ -10,6 +10,7 @@ import { useTableFilterUpdate } from '../application/GenericTable/store';
 import { parseTopicPath, topicPath, type TopicKind, type TopicListEntry } from '../../seo/topics';
 import { text } from '../../seo/pageText';
 import { useFullScreen } from '../../hooks';
+import { isIosApp } from '../../native/platform';
 
 /*
  * Condition and treatment-approach pages: /conditions/<slug>, /approaches/<slug> (+ /fr, /de). The page is
@@ -104,7 +105,15 @@ export default function TopicPage() {
             {t(text.topicHeading, vars)}
           </Typography>
           <Typography sx={{ mb: 1 }}>{t(data.kind === 'conditions' ? text.topicIntroConditions : text.topicIntroApproaches, vars)}</Typography>
-          <Typography sx={{ fontWeight: 600, mb: 0.5 }}>{t(text.topicStats, vars)}</Typography>
+          <Typography sx={{ fontWeight: 600, mb: 0.5 }}>
+            {/* The iOS store app leaves out the Android count (Apple guideline 2.3.10). */}
+            {isIosApp()
+              ? t(text.topicStats, vars)
+                  .split(' · ')
+                  .filter(part => !part.includes('Android'))
+                  .join(' · ')
+              : t(text.topicStats, vars)}
+          </Typography>
           <Typography variant='caption' color='textSecondary' display='block' sx={{ mb: 2 }}>
             {t(text.topicOrder)}
           </Typography>

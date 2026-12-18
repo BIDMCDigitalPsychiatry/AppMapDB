@@ -26,6 +26,7 @@ import { useSelector } from 'react-redux';
 import InterestedAddApp from '../../../pages/Community/InterestedAddApp';
 import useFilterOptionCount from './useFilterOptionCounts';
 import { tx } from '../../../../i18n';
+import { visiblePlatforms } from '../../../../native/platform';
 
 export const title = tx('Apply Filters'); // also the dialog-state id: tx keeps it English
 
@@ -34,7 +35,7 @@ const getFilters = version =>
     {
       id: 'Platforms',
       label: tx('Platforms'),
-      items: Platforms.map(label => ({ value: label, label }))
+      items: visiblePlatforms(Platforms).map(label => ({ value: label, label }))
     },
     {
       id: 'Cost',
