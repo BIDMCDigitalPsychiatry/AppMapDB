@@ -1748,5 +1748,7 @@
   "Privacy Policy": "Politique de confidentialité",
   "Save app": "Enregistrer",
   "Remove from saved": "Retirer des enregistrements",
-  "Saved apps ({{count}})": "Applications enregistrées ({{count}})"
+  "Saved apps ({{count}})": "Applications enregistrées ({{count}})",
+  "Offline: showing the app list from {{date}}": "Hors ligne : liste des applications du {{date}}",
+  "Offline: connect to the internet to load the app list": "Hors ligne : connectez-vous à Internet pour charger la liste des applications"
 }

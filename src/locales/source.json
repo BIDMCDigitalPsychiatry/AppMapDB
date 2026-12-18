@@ -5540,6 +5540,16 @@
       "src/database/models/Application.tsx"
     ]
   },
+  "Offline: connect to the internet to load the app list": {
+    "files": [
+      "src/native/NativeTopBar.tsx"
+    ]
+  },
+  "Offline: showing the app list from {{date}}": {
+    "files": [
+      "src/native/NativeTopBar.tsx"
+    ]
+  },
   "Often through Apple Health or Google Fit.": {
     "files": [
       "src/components/pages/SubmitApp/content.ts"
