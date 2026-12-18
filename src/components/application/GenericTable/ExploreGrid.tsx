@@ -7,7 +7,7 @@ import styled from '@emotion/styled';
  * not the viewport — so opening the filter drawer reflows the column count
  * correctly at any screen size.
  */
-const ItemContainer = styled.div`
+export const ItemContainer = styled.div`
   padding: 12px;
   width: 100%;
   display: flex;
@@ -31,7 +31,7 @@ const ItemContainer = styled.div`
   }
 `;
 
-const ListContainer = styled.div`
+export const ListContainer = styled.div`
   padding: 8px;
   display: flex;
   flex-wrap: wrap;

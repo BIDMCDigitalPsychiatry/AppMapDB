@@ -17,6 +17,7 @@ import { useRouteState } from '../layout/store';
 import { useLastRatingDateTime } from '../application/GenericTable/ApplicationsGrid/useLastRatingDateTime';
 import { useT } from '../../i18n';
 import { isNativeApp } from '../../native/platform';
+import SaveButton from '../../native/SaveButton';
 import { withReplacement } from '../../database/models/Application';
 
 const useStyles = makeStyles(({ palette }: any) =>
@@ -147,6 +148,11 @@ export default function ViewAppHeader({ app = {} as any, type = 'view', from = u
                       linkLocation='app_page'
                     />
                   </Grid>
+                  {isNativeApp() && (
+                    <Grid item>
+                      <SaveButton app={app} />
+                    </Grid>
+                  )}
                 </Grid>
               </Grid>
               <Grid item xs={12}>

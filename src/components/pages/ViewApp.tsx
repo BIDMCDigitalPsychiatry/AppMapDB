@@ -21,6 +21,7 @@ import { useLanguage, useT } from '../../i18n';
 import { appDisplayName, appPath, matchesShortId, parseAppPath } from '../../appUrl';
 import { useApprovedAppByShortId } from './useAppTableData';
 import { isNativeApp } from '../../native/platform';
+import { refreshSavedApp } from '../../native/saved';
 
 const useStyles = makeStyles(({ palette }: any) =>
   createStyles({
@@ -128,6 +129,11 @@ export function ViewAppContent({ app = {}, from }) {
   var isPwa = from === 'pwa';
   // The store app has its own back arrow in the top bar, and no survey pages (yet).
   const native = isNativeApp();
+
+  // A saved app's offline copy is kept up to date whenever its page is opened (store app only).
+  React.useEffect(() => {
+    if (native) refreshSavedApp(app);
+  }, [native, app]);
 
   const { _id, androidLink, iosLink, appleStore, androidStore, functionalities = [] } = app as any;
 
