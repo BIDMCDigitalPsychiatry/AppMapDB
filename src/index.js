@@ -5,10 +5,12 @@ import 'react-quill/dist/quill.snow.css';
 import * as serviceWorker from './serviceWorker';
 import { printHeader } from './helpers';
 import { initAnalyticsEvents } from './analytics/events';
-import { initNativeViewport } from './native/platform';
+import { initNativeViewport, isNativeApp } from './native/platform';
 
 printHeader();
 initNativeViewport(); // store apps only; does nothing on the website
+// Store apps: live updates of the web code (loaded only there, so the website's bundle doesn't carry it).
+if (isNativeApp()) import('./native/liveUpdate').then(m => m.initLiveUpdates());
 initAnalyticsEvents();
 
 if (process.env.NODE_ENV === 'development') {
