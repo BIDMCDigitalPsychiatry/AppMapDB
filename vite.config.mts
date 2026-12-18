@@ -50,7 +50,10 @@ export default defineConfig(({ mode }) => {
       'process.env.REACT_APP_WRITE_API_URL': JSON.stringify(env.REACT_APP_WRITE_API_URL ?? ''),
       // The search assistant isn't in the store apps yet (it renders nothing without an endpoint).
       'process.env.REACT_APP_ASSISTANT_URL': JSON.stringify(native ? '' : env.REACT_APP_ASSISTANT_URL ?? ''),
-      'process.env.REACT_APP_NATIVE': JSON.stringify(native ? 'true' : '')
+      'process.env.REACT_APP_NATIVE': JSON.stringify(native ? 'true' : ''),
+      // Store apps: which live-update bundle this is (set by the master deploy; empty in local builds,
+      // which then never replace themselves with a published bundle). See src/native/liveUpdate.ts.
+      'process.env.REACT_APP_WEB_VERSION': JSON.stringify(native ? env.REACT_APP_WEB_VERSION ?? '' : '')
     },
     optimizeDeps: {
       esbuildOptions: {

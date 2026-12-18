@@ -1,5 +1,8 @@
 apply plugin: 'com.android.application'
 
+// The app's store version and build number: one file for both stores (see src/native/liveUpdate.ts).
+def nativeVersion = new groovy.json.JsonSlurper().parse(rootProject.file('../native-version.json'))
+
 android {
     namespace = "org.mindapps.app"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -7,8 +10,8 @@ android {
         applicationId "org.mindapps.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode nativeVersion.build as int
+        versionName nativeVersion.version
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

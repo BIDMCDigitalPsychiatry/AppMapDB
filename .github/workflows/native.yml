@@ -7,6 +7,7 @@ on:
       - 'android/**'
       - 'ios/**'
       - 'capacitor.config.ts'
+      - 'native-version.json'
       - 'src/native/**'
       - '.github/workflows/native.yml'
   workflow_dispatch:
