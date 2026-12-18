@@ -3,6 +3,7 @@ import { Conditions } from '../../database/models/Application';
 import SingleAnswerButtons from './SingleAnswerButtons';
 import MultiAnswerButtons from './MultiAnswerButtons';
 import { tx } from '../../i18n';
+import { isIosApp } from '../../native/platform';
 
 interface Question {
   label: string;
@@ -18,7 +19,8 @@ export const questions: Question[] = [
     options: [
       { label: tx('Any'), filterValue: [] },
       { label: 'Apple', filterValue: ['iOS'] },
-      { label: 'Android', filterValue: ['Android'] }
+      // Not offered in the iOS store app (see visiblePlatforms).
+      ...(isIosApp() ? [] : [{ label: 'Android', filterValue: ['Android'] }])
     ],
     Field: SingleAnswerButtons,
     id: 'Platforms',

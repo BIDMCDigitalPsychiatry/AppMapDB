@@ -14,6 +14,7 @@ import { useHeaderHeightSetRef } from '../layout/hooks';
 import { green } from '@mui/material/colors';
 import { isEmpty } from '../../helpers';
 import { useT } from '../../i18n';
+import { visiblePlatforms } from '../../native/platform';
 
 const padding = 8;
 const spacing = 1;
@@ -112,7 +113,7 @@ export default function PwaSearchHeader() {
                         onChange={handleChange('Platforms')}
                         placeholder={filters['Platforms']?.length > 0 ? t('Platforms') : t('All Platforms')}
                         InputProps={{ style: { background: 'white' } }}
-                        items={Platforms.map(label => ({ value: label, label })) as any}
+                        items={visiblePlatforms(Platforms).map(label => ({ value: label, label })) as any}
                         fullWidth={true}
                       />
                     </Grid>

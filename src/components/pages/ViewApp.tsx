@@ -309,6 +309,14 @@ export function ViewAppContent({ app = {}, from }) {
           <AppRelated app={app} />
         </Grid>
       )}
+      {/* Health-app notice the store reviews look for, where people decide on an app (store app only). */}
+      {native && (
+        <Grid item xs={12}>
+          <Typography variant='caption' color='textSecondary' display='block' sx={{ textAlign: 'center' }}>
+            {t('MIND Apps is an information resource. It does not endorse any app and is not medical advice: talk with a clinician about what is right for you.')}
+          </Typography>
+        </Grid>
+      )}
       </Grid>
     </Box>
   );

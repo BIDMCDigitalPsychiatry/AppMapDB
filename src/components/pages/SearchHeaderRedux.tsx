@@ -18,6 +18,7 @@ import { publicUrl } from '../../helpers';
 import InteractiveSearchCard from '../application/GenericDialog/InteractiveSearch/InteractiveSearchCard';
 import useQuizOptions from './useQuizOptions';
 import { useT, tx } from '../../i18n';
+import { visiblePlatforms } from '../../native/platform';
 
 const padding = 32;
 const spacing = 1;
@@ -149,7 +150,7 @@ export default function SearchHeaderRedux({ title = tx('App Library'), onExport 
                       onChange={handleChange('Platforms')}
                       placeholder={filters['Platforms']?.length > 0 ? t('Platforms') : t('All Platforms')}
                       InputProps={{ style: { background: 'white' } }}
-                      items={Platforms.map(label => ({ value: label, label })) as any}
+                      items={visiblePlatforms(Platforms).map(label => ({ value: label, label })) as any}
                       fullWidth={true}
                     />
                   </Grid>

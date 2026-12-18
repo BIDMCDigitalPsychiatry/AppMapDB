@@ -6,6 +6,7 @@ import { onlyUnique, sortAscendingToLower } from '../../../../helpers';
 import { withReplacement } from '../../../../database/models/Application';
 import { useT } from '../../../../i18n';
 import { trackStoreClick, type LinkLocation } from '../../../../analytics/events';
+import { visiblePlatforms } from '../../../../native/platform';
 
 const useStyles = makeStyles((theme: Theme) =>
   createStyles({
@@ -49,7 +50,7 @@ export default function PlatformButtons({
   return (
     <Typography noWrap component='span'>
       <Grid container spacing={1}>
-        {platforms
+        {visiblePlatforms(platforms)
           .sort(sortAscendingToLower)
           .filter(onlyUnique)
           .map((p, i) => (
