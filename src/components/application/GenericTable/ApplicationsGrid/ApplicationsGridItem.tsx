@@ -15,6 +15,7 @@ import { categories } from '../../../../constants';
 import { useAreFiltersActive } from '../../../pages/useAppTableData';
 import { useFilterCount } from '../../../layout/useFilterCount';
 import { useT } from '../../../../i18n';
+import { isNativeApp } from '../../../../native/platform';
 
 const height = 352;
 const extraPwaHeight = 48;
@@ -153,7 +154,9 @@ export default function ApplicationsGridItem(props: any) {
   const [, setDialogState] = useDialogState(title);
 
   const onClick = React.useCallback(() => {
-    isPwa ? setDialogState({ open: true, app: props, from: 'pwa' }) : openApp(props, 'ApplicationGrid');
+    // The PWA's quiz results open an app in a pop-up; the store app's Find tab opens the full app page.
+    if (isPwa && !isNativeApp()) setDialogState({ open: true, app: props, from: 'pwa' });
+    else openApp(props, isPwa ? 'NativeFind' : 'ApplicationGrid');
     // eslint-disable-next-line
   }, [isPwa, JSON.stringify(props), openApp, setDialogState]);
 

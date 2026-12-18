@@ -6,6 +6,7 @@ import useProcessData from './database/useProcessData';
 import { tables } from './database/dbConfig';
 import { useLoadRoster, useRosterRole } from './database/useUsers';
 import getBrowserFingerprint from 'get-browser-fingerprint';
+import { isNativeApp } from './native/platform';
 
 export const useFullScreen = (size = 'sm' as any) => {
   const theme = useTheme();
@@ -209,7 +210,8 @@ export const useTracking = ({ isPwa = false }) => {
       }
     };
 
-    if (/*!isDev() &&*/ isClient && !isGoogleBot() && !isBingBot()) {
+    // Not in the store apps: this counts PWA installs (the app stores report app installs themselves).
+    if (/*!isDev() &&*/ isClient && !isGoogleBot() && !isBingBot() && !isNativeApp()) {
       runTracking();
     }
   }, [installed]);

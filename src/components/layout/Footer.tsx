@@ -6,6 +6,7 @@ import Logo from './Logo';
 import { useFooterHeightSetRef, useHandleChangeRoute } from './hooks';
 import { useIsAdmin } from '../../hooks';
 import pkg from '../../../package.json';
+import { publicUrl } from '../../helpers';
 import { useT, tx } from '../../i18n';
 import { isAnalyticsActive, isEuropeanVisitor, openConsentSettings } from '../../analytics/consent';
 
@@ -158,6 +159,18 @@ export default function Footer({ variant = 'normal' }) {
           <Typography className={classes.bottomText}>{t('© {{year}} BIDMC Division of Digital Psychiatry', { year: new Date().getFullYear() })}</Typography>
           <Link className={classes.bottomLink} underline='none' href='https://www.argosyfnd.org/' target='_blank'>
             {t('Made possible by support from the Argosy Foundation')}
+          </Link>
+          {/* A real href (crawlers, open-in-new-tab), handled in-app on a plain click */}
+          <Link
+            className={classes.bottomLink}
+            underline='none'
+            href={publicUrl('/Privacy')}
+            onClick={e => {
+              e.preventDefault();
+              handleChangeRoute(publicUrl('/Privacy'))(e);
+            }}
+          >
+            {t('Privacy Policy')}
           </Link>
           {showCookieSettings && (
             <Link className={classes.bottomLink} underline='none' component='button' onClick={openConsentSettings}>

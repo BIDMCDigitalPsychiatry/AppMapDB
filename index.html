@@ -9,7 +9,10 @@
          measurement (browser history events). -->
     <script>
       // Not for automated browsers (navigator.webdriver, headless Chrome): bot visits were inflating user counts.
-      if (/(^|\.)mindapps\.org$/.test(location.hostname) && !navigator.webdriver && !/HeadlessChrome/.test(navigator.userAgent)) {
+      // The iPhone/Android store apps (vite --mode native) load from the phone itself (hostname "localhost"), so
+      // they are let in by build mode instead; their visits show in GA4 with hostname "localhost".
+      var nativeApp = "%MODE%" === "native";
+      if ((nativeApp || /(^|\.)mindapps\.org$/.test(location.hostname)) && !navigator.webdriver && !/HeadlessChrome/.test(navigator.userAgent)) {
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('consent', 'default', {
@@ -30,7 +33,24 @@
           if (localStorage.getItem('mindapps-internal-device') === '1') gtag('set', { traffic_type: 'internal' });
         } catch (e) {}
         gtag('js', new Date());
-        gtag('config', 'G-NMVKGDPRMS');
+        // In the apps, cookies are unreliable (iOS serves the app from capacitor://localhost), so the GA client id
+        // is kept in local storage instead. Not for visitors still asked for consent in Europe (src/analytics/consent.ts).
+        var gaConfig = {};
+        if (nativeApp) {
+          try {
+            var zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            var european = zone.indexOf('Europe/') === 0 || /^Atlantic\/(Reykjavik|Faroe|Canary|Madeira|Azores)$/.test(zone);
+            if (!european || localStorage.getItem('mindapps-analytics-consent') === 'granted') {
+              var cid = localStorage.getItem('mindapps-ga-client-id');
+              if (!cid) {
+                cid = Math.floor(Math.random() * 2147483647) + '.' + Math.floor(Date.now() / 1000);
+                localStorage.setItem('mindapps-ga-client-id', cid);
+              }
+              gaConfig = { client_storage: 'none', client_id: cid };
+            }
+          } catch (e) {}
+        }
+        gtag('config', 'G-NMVKGDPRMS', gaConfig);
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NMVKGDPRMS';

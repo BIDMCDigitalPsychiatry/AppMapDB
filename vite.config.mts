@@ -48,7 +48,8 @@ export default defineConfig(({ mode }) => {
       'process.env.PUBLIC_URL': JSON.stringify(''),
       'process.env.REACT_APP_USE_LOCAL_DATA': JSON.stringify(env.REACT_APP_USE_LOCAL_DATA ?? ''),
       'process.env.REACT_APP_WRITE_API_URL': JSON.stringify(env.REACT_APP_WRITE_API_URL ?? ''),
-      'process.env.REACT_APP_ASSISTANT_URL': JSON.stringify(env.REACT_APP_ASSISTANT_URL ?? ''),
+      // The search assistant isn't in the store apps yet (it renders nothing without an endpoint).
+      'process.env.REACT_APP_ASSISTANT_URL': JSON.stringify(native ? '' : env.REACT_APP_ASSISTANT_URL ?? ''),
       'process.env.REACT_APP_NATIVE': JSON.stringify(native ? 'true' : '')
     },
     optimizeDeps: {

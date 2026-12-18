@@ -116,9 +116,9 @@ export default function Layout({ children }) {
   const { tourCompleted } = useTourCompleted();
 
   // First-visit "Try MIND Mobile App" prompt — not over the Suggest an App
-  // form (developers often land there straight from a link); it shows on
-  // their next page instead.
-  const isFormPage = pathname === publicUrl('/SuggestApp');
+  // form (developers often land there straight from a link) or the privacy
+  // policy (opened from the app stores); it shows on their next page instead.
+  const isFormPage = pathname === publicUrl('/SuggestApp') || pathname === publicUrl('/Privacy');
   React.useEffect(() => {
     if (!tourCompleted && !isFormPage) {
       setState({ open: true });

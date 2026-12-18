@@ -1735,5 +1735,15 @@
   "MIND raters tagged {{count}} apps with the treatment approach “{{topic}}”. Each app is shown with what its rater recorded in its most recent approved evaluation.": "Les évaluateurs MIND ont associé {{count}} applications à l’approche thérapeutique « {{topic}} ». Chaque application est présentée avec ce que son évaluateur a consigné lors de sa dernière évaluation approuvée.",
   "Open these apps in the library": "Ouvrir ces applications dans la bibliothèque",
   "Supporting studies": "Études à l’appui",
-  "This list isn’t available right now.": "Cette liste n’est pas disponible pour le moment."
+  "This list isn’t available right now.": "Cette liste n’est pas disponible pour le moment.",
+  "Apps you save will appear here, ready to compare, even without an internet connection.": "Les applications que vous enregistrez apparaîtront ici, prêtes à être comparées, même sans connexion Internet.",
+  "In a crisis, call or text 988 (US) or your local emergency number.": "En cas de crise, appelez ou envoyez un SMS au 988 (États-Unis) ou composez le numéro d’urgence local.",
+  "MIND Apps is an information resource. It does not endorse any app and is not medical advice: talk with a clinician about what is right for you.": "MIND Apps est une ressource d’information. Il ne cautionne aucune application et ne constitue pas un avis médical : parlez avec un professionnel de santé de ce qui vous convient.",
+  "No saved apps yet": "Aucune application enregistrée pour le moment",
+  "Rate apps or manage the site at mindapps.org": "Évaluer des applications ou gérer le site sur mindapps.org",
+  "tab|Browse": "Parcourir",
+  "tab|Find": "Trouver",
+  "tab|More": "Plus",
+  "tab|Saved": "Enregistrées",
+  "Privacy Policy": "Politique de confidentialité"
 }

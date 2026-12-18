@@ -4,6 +4,10 @@ import { usePwaActions } from './store';
 import useHeight from '../layout/ViewPort/hooks/useHeight';
 import useWidth from '../layout/ViewPort/hooks/useWidth';
 import { useT } from '../../i18n';
+import { isNativeApp } from '../../native/platform';
+
+// The store app's Find tab sits above a tab bar, so the landing fills its own box there, not the screen.
+const fullHeight = isNativeApp() ? 'var(--native-content-height, 100vh)' : '100vh';
 
 const headerFontSize = 48;
 const textFontSize = 24;
@@ -118,7 +122,7 @@ const HorizontalLayout = () => {
   const t = useT();
   const xs = useMediaQuery('(max-width:800px)');
   return (
-    <Stack spacing={0} alignItems='center' justifyContent='space-evenly' height='100vh' px={2}>
+    <Stack spacing={0} alignItems='center' justifyContent='space-evenly' height={fullHeight} px={2}>
       <Grid container justifyContent='space-between' alignItems='center' spacing={xs ? 6 : 8}>
         <Grid item sx={{ textAlign: 'center' }}>
           <Header xs={xs} /> <img src={logo} alt='mindapp' style={{ width: 120, marginTop: 32 }} />
@@ -139,7 +143,7 @@ const HorizontalLayout = () => {
 const VerticalLayout = () => {
   const t = useT();
   return (
-    <Stack spacing={0} alignItems='center' justifyContent='space-evenly' height='100vh'>
+    <Stack spacing={0} alignItems='center' justifyContent='space-evenly' height={fullHeight}>
       <Box sx={{ px: 1 }}>
         <Header />
         <Box sx={{ fontSize: textFontSize, textAlign: 'center', maxWidth: 400, pt: 2 }}>

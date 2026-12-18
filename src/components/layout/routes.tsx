@@ -26,6 +26,7 @@ const CommunityLayout = lazy(() => import('../pages/Community/CommunityLayout'))
 const Survey = lazy(() => import('../pages/Survey/Survey'));
 const SurveyFollowUp = lazy(() => import('../pages/Survey/SurveyFollowUp'));
 const SubmitApp = lazy(() => import('../pages/SubmitApp/SubmitApp'));
+const PrivacyPolicy = lazy(() => import('../pages/PrivacyPolicy'));
 
 const Routes = () => {
   return (
@@ -54,6 +55,7 @@ const Routes = () => {
       <Route exact path={publicUrl('/Survey')} children={<Survey />} />
       <Route exact path={publicUrl('/SurveyFollowUp')} children={<SurveyFollowUp />} />
       <Route exact path={publicUrl('/SuggestApp')} children={<SubmitApp />} />
+      <Route exact path={publicUrl('/Privacy')} children={<PrivacyPolicy />} />
       <Route exact path={publicUrl('/PlayGround')} children={<PlayGround />} />
     </Switch>
   );

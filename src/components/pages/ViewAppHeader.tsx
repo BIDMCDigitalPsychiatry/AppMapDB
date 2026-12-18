@@ -16,6 +16,7 @@ import { AppState } from '../../store';
 import { useRouteState } from '../layout/store';
 import { useLastRatingDateTime } from '../application/GenericTable/ApplicationsGrid/useLastRatingDateTime';
 import { useT } from '../../i18n';
+import { isNativeApp } from '../../native/platform';
 import { withReplacement } from '../../database/models/Application';
 
 const useStyles = makeStyles(({ palette }: any) =>
@@ -210,7 +211,8 @@ export default function ViewAppHeader({ app = {} as any, type = 'view', from = u
       </Grid>
       <Grid item xs={12} sm='auto' style={{ width: sm ? undefined : 296 }}>
         <Grid container spacing={1} style={{ background: '#F7F9FC', border: '1px solid #E5EAF0', borderRadius: 12, padding: 16, margin: 0, width: '100%' }}>
-          {from !== 'pwa' && type !== 'survey' && (
+          {/* Rating and suggesting edits stay on the website: not in the store app (v1 is discovery only). */}
+          {from !== 'pwa' && type !== 'survey' && !isNativeApp() && (
             <>
               <Grid item xs={12}>
                 {signedInRater ? (
