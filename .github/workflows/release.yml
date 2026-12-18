@@ -1,6 +1,6 @@
 name: Native apps release
 
-# Store releases of the MIND Apps iOS/Android apps. Web-only changes don't need one: they reach phones as
+# Store releases of the MINDapps iOS/Android apps. Web-only changes don't need one: they reach phones as
 # live updates from the master deploy (production.yml, src/native/liveUpdate.ts). Release when native code
 # changes, or to ship a new store version.
 #

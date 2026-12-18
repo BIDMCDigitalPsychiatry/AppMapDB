@@ -313,7 +313,7 @@ export function ViewAppContent({ app = {}, from }) {
       {native && (
         <Grid item xs={12}>
           <Typography variant='caption' color='textSecondary' display='block' sx={{ textAlign: 'center' }}>
-            {t('MIND Apps is an information resource. It does not endorse any app and is not medical advice: talk with a clinician about what is right for you.')}
+            {t('MINDapps is an information resource. It does not endorse any app and is not medical advice: talk with a clinician about what is right for you.')}
           </Typography>
         </Grid>
       )}

@@ -1,7 +1,7 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 /*
- * The MIND Apps iOS and Android apps (Capacitor). They run this same React app, built with
+ * The MINDapps iOS and Android apps (Capacitor). They run this same React app, built with
  * `pnpm build:native` into build-native/ and bundled inside the app, so the app works without
  * loading mindapps.org.
  *
@@ -9,7 +9,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
  */
 const config: CapacitorConfig = {
   appId: 'org.mindapps.app',
-  appName: 'MIND Apps',
+  appName: 'MINDapps',
   webDir: 'build-native',
   plugins: {
     SplashScreen: {

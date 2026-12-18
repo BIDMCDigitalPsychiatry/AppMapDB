@@ -3,7 +3,7 @@ import pkg from '../../../package.json';
 import { useT } from '../../i18n';
 
 /*
- * Privacy policy for mindapps.org, the installable web app (PWA) and the MIND Apps iOS/Android apps. The app
+ * Privacy policy for mindapps.org, the installable web app (PWA) and the MINDapps iOS/Android apps. The app
  * stores require a public privacy-policy address: https://mindapps.org/Privacy.
  *
  * The policy text is English only (the page title and the links to it are translated): a legal text should
@@ -55,9 +55,9 @@ export default function PrivacyPolicy() {
 
       <Box sx={{ mt: 3 }} />
       <P>
-        MIND Apps helps people find and compare mental health apps. It is run by the Division of Digital Psychiatry at Beth Israel Deaconess Medical
+        MINDapps helps people find and compare mental health apps. It is run by the Division of Digital Psychiatry at Beth Israel Deaconess Medical
         Center (BIDMC) in Boston, Massachusetts (“we”, “us”). This policy covers the website mindapps.org, the version of it you can install on your
-        phone’s home screen, and the MIND Apps apps for iPhone and Android. Questions: <Mail />.
+        phone’s home screen, and the MINDapps app for iPhone and Android. Questions: <Mail />.
       </P>
 
       <H>The short version</H>
@@ -66,7 +66,7 @@ export default function PrivacyPolicy() {
         <li>We do not sell your information, show ads, or share your information for advertising.</li>
         <li>We collect personal information (such as your name and email) only when you choose to give it: suggesting an app, taking part in research, or signing in as a rater or administrator.</li>
         <li>The website measures how it is used (Google Analytics) and records sessions to fix problems (LogRocket). The iPhone and Android apps use Google Analytics too, but do not record sessions.</li>
-        <li>MIND Apps is an information resource, not a medical service. Please do not send us personal health details.</li>
+        <li>MINDapps is an information resource, not a medical service. Please do not send us personal health details.</li>
       </Ul>
 
       <H>Information we collect</H>
@@ -134,7 +134,7 @@ export default function PrivacyPolicy() {
       </P>
 
       <H>Services we use</H>
-      <P>These companies process information for us, only to run MIND Apps:</P>
+      <P>These companies process information for us, only to run MINDapps:</P>
       <Ul>
         <li>Amazon Web Services: our database, sign-in and servers (United States).</li>
         <li>GitHub Pages and Vercel: hosting the website and the installable web app.</li>
@@ -161,7 +161,7 @@ export default function PrivacyPolicy() {
 
       <H>Your choices and rights</H>
       <Ul>
-        <li>Use MIND Apps without an account and without giving any personal information.</li>
+        <li>Use MINDapps without an account and without giving any personal information.</li>
         <li>Turn Google Analytics on or off with “Cookie settings” (European visitors; in the apps, under More), or block cookies in your browser.</li>
         <li>
           Ask to see, correct or delete the personal information we hold about you, including your account: email <Mail />. Depending on where you live
@@ -171,7 +171,7 @@ export default function PrivacyPolicy() {
 
       <H>Children</H>
       <P>
-        MIND Apps is meant for adults, including people looking for apps for someone in their care. It is not directed at children under 13, and we do
+        MINDapps is meant for adults, including people looking for apps for someone in their care. It is not directed at children under 13, and we do
         not knowingly collect personal information from them. If you believe a child has given us personal information, contact us and we will delete it.
       </P>
 
@@ -183,7 +183,7 @@ export default function PrivacyPolicy() {
 
       <H>Not medical advice</H>
       <P>
-        MIND Apps does not recommend or endorse any app and does not provide medical care. Talk with a clinician about what is right for you. In a crisis,
+        MINDapps does not recommend or endorse any app and does not provide medical care. Talk with a clinician about what is right for you. In a crisis,
         call or text 988 in the United States, or your local emergency number.
       </P>
 

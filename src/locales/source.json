@@ -5089,12 +5089,6 @@
       "src/database/models/Application.tsx"
     ]
   },
-  "MIND Apps is an information resource. It does not endorse any app and is not medical advice: talk with a clinician about what is right for you.": {
-    "files": [
-      "src/components/pages/ViewApp.tsx",
-      "src/native/MoreTab.tsx"
-    ]
-  },
   "MIND evaluation": {
     "files": [
       "src/seo/pageText.ts"
@@ -5138,6 +5132,12 @@
   "MIND: Find and Compare Mental Health Apps": {
     "files": [
       "src/seo/pageText.ts"
+    ]
+  },
+  "MINDapps is an information resource. It does not endorse any app and is not medical advice: talk with a clinician about what is right for you.": {
+    "files": [
+      "src/components/pages/ViewApp.tsx",
+      "src/native/MoreTab.tsx"
     ]
   },
   "MINDapps only lists apps that meet four basic criteria. We also ask about potential risks so our reviewers know what to look for.": {

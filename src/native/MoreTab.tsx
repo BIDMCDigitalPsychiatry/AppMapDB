@@ -29,14 +29,14 @@ export default function MoreTab() {
   return (
     <Box sx={{ maxWidth: 640, mx: 'auto', px: 2, py: 2 }}>
       <Typography variant='h6' sx={{ fontWeight: 700, color: 'primary.dark' }}>
-        MIND Apps
+        MINDapps
       </Typography>
       <Typography color='textSecondary' sx={{ mt: 0.5 }}>
         {t('An objective, evidence-informed database of mental health apps from the BIDMC Division of Digital Psychiatry.')}
       </Typography>
 
       <Alert severity='info' icon={<Icons.InfoOutlined />} sx={{ mt: 2 }}>
-        {t('MIND Apps is an information resource. It does not endorse any app and is not medical advice: talk with a clinician about what is right for you.')}
+        {t('MINDapps is an information resource. It does not endorse any app and is not medical advice: talk with a clinician about what is right for you.')}
       </Alert>
       <Alert severity='warning' icon={<Icons.Phone />} sx={{ mt: 1 }}>
         <Link href='tel:988' underline='always' color='inherit'>

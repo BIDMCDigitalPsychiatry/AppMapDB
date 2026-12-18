@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 
 /*
- * True only inside the MIND Apps iOS/Android store apps (Capacitor). Always false on mindapps.org and
+ * True only inside the MINDapps iOS/Android store apps (Capacitor). Always false on mindapps.org and
  * the PWA, so every `isNativeApp()` branch leaves the website exactly as it was.
  */
 export const isNativeApp = (): boolean => Capacitor.isNativePlatform();
