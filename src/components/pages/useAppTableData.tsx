@@ -13,6 +13,8 @@ import { useAdminMode } from '../layout/store';
 import { getDescription } from '../application/GenericTable/ApplicationsGrid/ExpandableDescription';
 import fuzzysort from 'fuzzysort';
 import { matchesShortId } from '../../appUrl';
+import { isNativeApp } from '../../native/platform';
+import { pruneOfflineRows, restoreOfflineCatalog, saveOfflineCatalog, setCatalogLoadFailed } from '../../native/offlineCatalog';
 
 const table = 'Applications';
 
@@ -44,19 +46,25 @@ const mergeRows = (setApps, items: any[]) =>
     }, {})
   }));
 
-const queryIndexPaged = async (params: any, setApps) => {
+const queryIndexPaged = async (params: any, setApps): Promise<any[]> => {
   let page;
+  const all: any[] = [];
   do {
     page = await dynamo.query(params).promise();
     mergeRows(setApps, page.Items ?? []);
+    all.push(...(page.Items ?? []));
     params.ExclusiveStartKey = page.LastEvaluatedKey;
   } while (page.LastEvaluatedKey);
+  return all;
 };
 
 const fetchCurrentRows = async (setApps, setLoading, requestParams = undefined) => {
   setLoading(true);
+  // Store app only: show the catalog kept on the phone straight away (and offline), see offlineCatalog.ts.
+  const native = isNativeApp() && !requestParams;
+  const restored = native ? await restoreOfflineCatalog(setApps) : new Set<string>();
   try {
-    await Promise.all(
+    const results = await Promise.all(
       CURRENT_PARTITIONS.map(cur =>
         queryIndexPaged(
           {
@@ -73,8 +81,14 @@ const fetchCurrentRows = async (setApps, setLoading, requestParams = undefined) 
         )
       )
     );
+    if (native) {
+      pruneOfflineRows(setApps, restored, new Set(results.flat().map(row => row?._id)));
+      saveOfflineCatalog(results[CURRENT_PARTITIONS.indexOf('approved')]);
+      setCatalogLoadFailed(false);
+    }
   } catch (err) {
     console.error('Error querying current-index:', err);
+    if (native) setCatalogLoadFailed(true);
   }
   setLoading(false);
 };
