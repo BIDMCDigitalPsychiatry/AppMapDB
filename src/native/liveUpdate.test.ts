@@ -3,7 +3,16 @@ import { describe, expect, it, vi } from 'vitest';
 vi.mock('@capgo/capacitor-updater', () => ({ CapacitorUpdater: {} }));
 vi.mock('@capacitor/app', () => ({ App: {} }));
 
-import { shouldUpdate } from './liveUpdate';
+import { nativeBuildNumber, shouldUpdate } from './liveUpdate';
+
+describe('nativeBuildNumber', () => {
+  it('reads the native-version.json build from what iOS and Android report', () => {
+    expect(nativeBuildNumber('3.57')).toBe(3); // iOS store build
+    expect(nativeBuildNumber('3057')).toBe(3); // Android store build
+    expect(nativeBuildNumber('1')).toBe(1); // local build
+    expect(nativeBuildNumber('')).toBeNaN();
+  });
+});
 
 const latest = { version: 'abc123', url: 'https://mindapps.org/native-updates/abc123.zip', checksum: 'f00d', minNativeBuild: 2 };
 

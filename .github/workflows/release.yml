@@ -1,0 +1,204 @@
+name: Native apps release
+
+# Store releases of the MIND Apps iOS/Android apps. Web-only changes don't need one: they reach phones as
+# live updates from the master deploy (production.yml, src/native/liveUpdate.ts). Release when native code
+# changes, or to ship a new store version.
+#
+# To release:
+#   1. In native-version.json, raise "build" by 1 (and "version" for a new store version; set
+#      "minBuildForLiveUpdates" to the new build only if the release adds native code the web code needs).
+#   2. Commit, then push a tag named after it:  git tag native-v1.0.0-b1 && git push origin native-v1.0.0-b1
+#      (Tags work from any branch. Once this file is on master, "Run workflow" in the Actions tab works too.)
+#   3. iOS: the build is uploaded to App Store Connect → TestFlight. Android: the signed .aab is attached to
+#      the run ("android-release"); with PLAY_SERVICE_ACCOUNT_JSON set it also goes to the Play internal
+#      testing track as a draft. Publishing to everyone is done in App Store Connect / Play Console.
+#
+# Secrets (Settings → Secrets and variables → Actions):
+#   APP_STORE_CONNECT_KEY_ID, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_KEY_P8   App Store Connect API key
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD   Google Play upload key (alias "upload", same password)
+#   PLAY_SERVICE_ACCOUNT_JSON   optional: Play Console service account, for uploads from here
+
+on:
+  push:
+    tags:
+      - 'native-v*'
+  workflow_dispatch:
+    inputs:
+      platforms:
+        description: Which apps to build
+        type: choice
+        options: [both, ios, android]
+        default: both
+
+concurrency:
+  group: native-release
+  cancel-in-progress: false
+
+env:
+  APPLE_TEAM_ID: S2Y2D4239K # the MIND/BIDMC Apple developer team (John Torous)
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      build: ${{ steps.v.outputs.build }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read native-version.json (and check the tag matches it)
+        id: v
+        run: |
+          VERSION=$(node -p "require('./native-version.json').version")
+          BUILD=$(node -p "require('./native-version.json').build")
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "build=$BUILD" >> "$GITHUB_OUTPUT"
+          echo "Releasing $VERSION (build $BUILD), run ${{ github.run_number }}"
+          if [ "${{ github.ref_type }}" = "tag" ] && [ "${{ github.ref_name }}" != "native-v$VERSION-b$BUILD" ]; then
+            echo "::error::Tag ${{ github.ref_name }} doesn't match native-version.json (expected native-v$VERSION-b$BUILD)"
+            exit 1
+          fi
+
+  ios:
+    needs: check
+    if: github.event_name == 'push' || inputs.platforms != 'android'
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Use the latest stable Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # REACT_APP_WEB_VERSION marks this as a published bundle, so the app takes live updates.
+      - name: Build web bundle and copy it into the iOS project
+        run: REACT_APP_WEB_VERSION="${GITHUB_SHA::12}" pnpm build:native && npx cap sync ios
+        env:
+          REACT_APP_WRITE_API_URL: ${{ vars.REACT_APP_WRITE_API_URL || 'https://c9f9mkxos6.execute-api.us-east-1.amazonaws.com' }}
+
+      - name: App Store Connect API key
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s' "$KEY_P8" > "$RUNNER_TEMP/keys/AuthKey.p8"
+        env:
+          KEY_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
+
+      # Automatic signing with the API key: Xcode creates/fetches the distribution certificate and the
+      # App Store profile for org.mindapps.app itself. Build number "<build>.<run>" is unique per upload.
+      - name: Archive
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey.p8" \
+            -authenticationKeyID "${{ secrets.APP_STORE_CONNECT_KEY_ID }}" \
+            -authenticationKeyIssuerID "${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            MARKETING_VERSION="${{ needs.check.outputs.version }}" \
+            CURRENT_PROJECT_VERSION="${{ needs.check.outputs.build }}.${{ github.run_number }}" \
+            archive | tail -n 60
+
+      - name: Upload to App Store Connect (TestFlight)
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey.p8" \
+            -authenticationKeyID "${{ secrets.APP_STORE_CONNECT_KEY_ID }}" \
+            -authenticationKeyIssuerID "${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}" | tail -n 60
+
+      - name: Remove the key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
+
+  android:
+    needs: check
+    if: github.event_name == 'push' || inputs.platforms != 'ios'
+    runs-on: ubuntu-latest
+    env:
+      HAS_PLAY_ACCOUNT: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON != '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build web bundle and copy it into the Android project
+        run: REACT_APP_WEB_VERSION="${GITHUB_SHA::12}" pnpm build:native && npx cap sync android
+        env:
+          REACT_APP_WRITE_API_URL: ${{ vars.REACT_APP_WRITE_API_URL || 'https://c9f9mkxos6.execute-api.us-east-1.amazonaws.com' }}
+
+      # versionCode = build*1000 + run (android/app/build.gradle), unique per upload.
+      - name: Build signed app bundle (.aab)
+        working-directory: android
+        run: |
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          RELEASE_RUN: ${{ github.run_number }}
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/upload.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: upload
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+
+      - name: Remove the keystore
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-release
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 30
+
+      # Google Play only accepts API uploads after the first .aab was uploaded by hand in Play Console.
+      - name: Upload to Google Play (internal testing, draft)
+        if: env.HAS_PLAY_ACCOUNT == 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: org.mindapps.app
+          releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
+          track: internal
+          status: draft

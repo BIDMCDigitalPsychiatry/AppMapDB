@@ -51,8 +51,8 @@ jobs:
 
     # Live update for the iOS/Android store apps (src/native/liveUpdate.ts): the same code built for the
     # apps, zipped and published at mindapps.org/native-updates/ with latest.json pointing at it. Phones
-    # pick it up on their next launch/resume. Native changes still need a store release (bump
-    # native-version.json; bundles built after that won't load in older store builds).
+    # pick it up on their next launch/resume. Native changes still need a store release (release.yml);
+    # minBuildForLiveUpdates in native-version.json keeps bundles off store builds older than that.
     - name: Build store-app live update
       run: |
         VERSION="${GITHUB_SHA::12}"
@@ -60,7 +60,7 @@ jobs:
         mkdir -p build/native-updates
         (cd build-native && zip -q -r "../build/native-updates/$VERSION.zip" .)
         CHECKSUM=$(sha256sum "build/native-updates/$VERSION.zip" | cut -d' ' -f1)
-        MIN_NATIVE_BUILD=$(node -p "require('./native-version.json').build")
+        MIN_NATIVE_BUILD=$(node -p "require('./native-version.json').minBuildForLiveUpdates")
         node -e 'process.stdout.write(JSON.stringify({ version: process.argv[1], url: `https://mindapps.org/native-updates/${process.argv[1]}.zip`, checksum: process.argv[2], minNativeBuild: Number(process.argv[3]) }, null, 2))' \
           "$VERSION" "$CHECKSUM" "$MIN_NATIVE_BUILD" > build/native-updates/latest.json
         cat build/native-updates/latest.json
