@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { Box, Button, Paper, Portal, Typography } from '@mui/material';
 import { useT } from '../../i18n';
+import { isNativeApp } from '../../native/platform';
 import { getConsent, isAnalyticsActive, isEuropeanVisitor, OPEN_CONSENT_EVENT, setConsent } from '../../analytics/consent';
 
 /**
@@ -38,7 +39,7 @@ export default function AnalyticsConsentBanner() {
           position: 'fixed',
           left: 16,
           right: 16,
-          bottom: 16,
+          bottom: isNativeApp() ? 'calc(72px + env(safe-area-inset-bottom))' : 16, // above the store app's tab bar
           mx: 'auto',
           maxWidth: 720,
           p: 2,

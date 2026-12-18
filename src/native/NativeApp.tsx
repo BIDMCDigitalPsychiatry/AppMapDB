@@ -19,6 +19,7 @@ import NativePageLayout from './NativePageLayout';
 import SavedTab from './SavedTab';
 import MoreTab from './MoreTab';
 import { NativeTab, navDepth, setNavDepth, tabForPath, tabPaths } from './navigation';
+import AnalyticsConsentBanner from '../components/layout/AnalyticsConsentBanner';
 import './native.css';
 
 const SubmitApp = lazy(() => import('../components/pages/SubmitApp/SubmitApp'));
@@ -194,6 +195,7 @@ export default function NativeApp() {
         )}
       </Box>
       <TabBar />
+      <AnalyticsConsentBanner />
     </Box>
   );
 }

@@ -1828,7 +1828,8 @@
   "Cookie settings": {
     "files": [
       "src/components/layout/AnalyticsConsentBanner.tsx",
-      "src/components/layout/Footer.tsx"
+      "src/components/layout/Footer.tsx",
+      "src/native/MoreTab.tsx"
     ]
   },
   "COPD": {

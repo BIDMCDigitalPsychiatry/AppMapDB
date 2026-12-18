@@ -4,6 +4,7 @@ import { useHistory } from 'react-router';
 import pkg from '../../package.json';
 import { publicUrl } from '../helpers';
 import { useT } from '../i18n';
+import { isAnalyticsActive, isEuropeanVisitor, openConsentSettings } from '../analytics/consent';
 
 /*
  * About, links and the health-app notices store reviewers look for. Rating apps and the admin tools stay on
@@ -53,6 +54,15 @@ export default function MoreTab() {
             <Icons.ChevronRight color='action' />
           </ListItemButton>
         ))}
+        {isAnalyticsActive() && isEuropeanVisitor() && (
+          <ListItemButton onClick={openConsentSettings}>
+            <ListItemIcon>
+              <Icons.CookieOutlined color='primary' />
+            </ListItemIcon>
+            <ListItemText primary={t('Cookie settings')} />
+            <Icons.ChevronRight color='action' />
+          </ListItemButton>
+        )}
         <Divider sx={{ my: 1 }} />
         {external.map(({ label, secondary, Icon, href }) => (
           <ListItemButton key={href} component='a' href={href}>

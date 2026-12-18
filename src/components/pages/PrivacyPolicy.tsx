@@ -16,7 +16,7 @@ import { useT } from '../../i18n';
  * DRAFT: written from the code, not yet reviewed by MIND/BIDMC. Set DRAFT to false once they approve it.
  */
 const DRAFT = true;
-const LAST_UPDATED = 'December 16, 2026';
+const LAST_UPDATED = 'December 17, 2026';
 const email = pkg.contactEmail;
 
 const H = ({ children }) => (
@@ -65,7 +65,7 @@ export default function PrivacyPolicy() {
         <li>You can search, browse and compare apps without an account and without telling us who you are.</li>
         <li>We do not sell your information, show ads, or share your information for advertising.</li>
         <li>We collect personal information (such as your name and email) only when you choose to give it: suggesting an app, taking part in research, or signing in as a rater or administrator.</li>
-        <li>The website measures how it is used (Google Analytics) and records sessions to fix problems (LogRocket). The iPhone and Android apps do neither.</li>
+        <li>The website measures how it is used (Google Analytics) and records sessions to fix problems (LogRocket). The iPhone and Android apps use Google Analytics too, but do not record sessions.</li>
         <li>MIND Apps is an information resource, not a medical service. Please do not send us personal health details.</li>
       </Ul>
 
@@ -118,8 +118,11 @@ export default function PrivacyPolicy() {
 
       <H3>When you use the iPhone or Android app</H3>
       <P>
-        The apps let you search and compare apps without an account. They do not use Google Analytics, LogRocket or the installed-web-app identifier
-        described above, and they do not track you across other companies’ apps or websites. Apps you save stay on your phone. If you send a suggestion
+        The apps let you search and compare apps without an account. They use Google Analytics, as described above, to understand how the apps are used:
+        screens opened, actions such as opening an app’s store link, approximate location, and device type. Instead of a cookie, the app keeps a random
+        Google Analytics ID on your phone. Users in Europe are asked first and can change their choice at any time under More, then “Cookie settings”.
+        The apps do not record sessions (no LogRocket), do not use the installed-web-app identifier described above, and do not track you across other
+        companies’ apps or websites. Apps you save stay on your phone. If you send a suggestion
         from the app, it collects the same information as Suggest an App on the website. Opening a link to the App Store, Google Play, an app’s website,
         email or phone hands you over to that service, under its own privacy policy.
       </P>
@@ -135,7 +138,7 @@ export default function PrivacyPolicy() {
       <Ul>
         <li>Amazon Web Services: our database, sign-in and servers (United States).</li>
         <li>GitHub Pages and Vercel: hosting the website and the installable web app.</li>
-        <li>Google Analytics: website usage statistics (website only).</li>
+        <li>Google Analytics: usage statistics for the website and the apps.</li>
         <li>LogRocket: website session recording (website only).</li>
         <li>Anthropic: the search assistant (website only, when you use it).</li>
         <li>
@@ -159,7 +162,7 @@ export default function PrivacyPolicy() {
       <H>Your choices and rights</H>
       <Ul>
         <li>Use MIND Apps without an account and without giving any personal information.</li>
-        <li>Turn Google Analytics on or off with “Cookie settings” (European visitors), or block cookies in your browser.</li>
+        <li>Turn Google Analytics on or off with “Cookie settings” (European visitors; in the apps, under More), or block cookies in your browser.</li>
         <li>
           Ask to see, correct or delete the personal information we hold about you, including your account: email <Mail />. Depending on where you live
           you may have further rights under your local law; we will respond as that law requires.

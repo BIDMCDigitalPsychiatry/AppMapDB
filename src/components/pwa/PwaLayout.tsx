@@ -70,7 +70,7 @@ export function PwaLayout({ children }) {
           {!showLanding && <PwaAppBar />}
           {!showLanding && <div className={classes.toolbar} />}
           <div className={classes.innerContent}>{children}</div>
-          <AnalyticsConsentBanner />
+          {!isNativeApp() && <AnalyticsConsentBanner />}
         </ScrollElementProvider>
       </main>
     </div>
