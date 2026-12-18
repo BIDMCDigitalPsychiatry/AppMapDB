@@ -821,11 +821,6 @@
       "src/components/pages/SubmitApp/content.ts"
     ]
   },
-  "Apps you save will appear here, ready to compare, even without an internet connection.": {
-    "files": [
-      "src/native/SavedTab.tsx"
-    ]
-  },
   "Archive member": {
     "files": [
       "src/components/pages/Team/TeamMemberView.tsx"
@@ -6560,6 +6555,11 @@
       "src/components/application/FilesDropzone.tsx"
     ]
   },
+  "Remove from saved": {
+    "files": [
+      "src/native/SaveButton.tsx"
+    ]
+  },
   "Remove Image": {
     "files": [
       "src/components/application/DialogField/ImageBase64.tsx"
@@ -6747,6 +6747,11 @@
       "src/components/application/GenericDialog/RateNewApp/RateNewAppDialog.tsx"
     ]
   },
+  "Save app": {
+    "files": [
+      "src/native/SaveButton.tsx"
+    ]
+  },
   "Save as Draft": {
     "files": [
       "src/components/pages/RateNewApp/RateNewAppHeader.tsx"
@@ -6766,7 +6771,13 @@
   },
   "Saved": {
     "files": [
-      "src/components/pages/Admin/StudyAnalytics.tsx"
+      "src/components/pages/Admin/StudyAnalytics.tsx",
+      "src/native/SaveButton.tsx"
+    ]
+  },
+  "Saved apps ({{count}})": {
+    "files": [
+      "src/native/SavedTab.tsx"
     ]
   },
   "Saves our reviewers time.": {
@@ -7711,6 +7722,11 @@
   "Take the Survey": {
     "files": [
       "src/components/pages/ViewApp.tsx"
+    ]
+  },
+  "Tap the bookmark on any app to save it here. Saved apps stay on your phone and open even without an internet connection.": {
+    "files": [
+      "src/native/SavedTab.tsx"
     ]
   },
   "Task": {

@@ -119,7 +119,7 @@ export default function PrivacyPolicy() {
       <H3>When you use the iPhone or Android app</H3>
       <P>
         The apps let you search and compare apps without an account. They use Google Analytics, as described above, to understand how the apps are used:
-        screens opened, actions such as opening an app’s store link, approximate location, and device type. Instead of a cookie, the app keeps a random
+        screens opened, actions such as opening an app’s store link or saving an app, approximate location, and device type. Instead of a cookie, the app keeps a random
         Google Analytics ID on your phone. Users in Europe are asked first and can change their choice at any time under More, then “Cookie settings”.
         The apps do not record sessions (no LogRocket), do not use the installed-web-app identifier described above, and do not track you across other
         companies’ apps or websites. Apps you save stay on your phone. If you send a suggestion

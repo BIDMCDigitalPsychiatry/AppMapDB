@@ -16,6 +16,7 @@ import { useAreFiltersActive } from '../../../pages/useAppTableData';
 import { useFilterCount } from '../../../layout/useFilterCount';
 import { useT } from '../../../../i18n';
 import { isNativeApp } from '../../../../native/platform';
+import SaveButton from '../../../../native/SaveButton';
 
 const height = 352;
 const extraPwaHeight = 48;
@@ -180,6 +181,11 @@ export default function ApplicationsGridItem(props: any) {
               {company}
             </Typography>
           </Grid>
+          {isNativeApp() && (
+            <Grid item>
+              <SaveButton app={props} icon />
+            </Grid>
+          )}
         </Grid>
 
         {/* Platforms + cost */}
